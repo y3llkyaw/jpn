@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "207455945245",
+    "project_id": "neko-go",
+    "storage_bucket": "neko-go.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:207455945245:android:daca361348031be30ffcf4",
+        "android_client_info": {
+          "package_name": "com.example.nekogo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBmwzDCLMTvkpFXdH0eWS8Bcwm895Z6dQU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:207455945245:android:7dc7a455e119d6850ffcf4",
+        "android_client_info": {
+          "package_name": "com.yehtetkyaw.nekogo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBmwzDCLMTvkpFXdH0eWS8Bcwm895Z6dQU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

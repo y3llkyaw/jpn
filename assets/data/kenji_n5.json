@@ -1,0 +1,2603 @@
+[
+    {
+        "id": 1,
+        "kanji": "人",
+        "meaning": "person",
+        "kun_yomi": "ひと",
+        "on_yomi": [
+            "ジン",
+            "ニン"
+        ],
+        "vocabulary": [
+            {
+                "word": "人",
+                "reading": "ひと",
+                "meaning": "person"
+            },
+            {
+                "word": "カナダ人",
+                "reading": "カナダじん",
+                "meaning": "Canadian"
+            },
+            {
+                "word": "三人",
+                "reading": "さんにん",
+                "meaning": "three people"
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "kanji": "日",
+        "meaning": "day; sun",
+        "kun_yomi": "ひ, か",
+        "on_yomi": [
+            "ニチ"
+        ],
+        "vocabulary": [
+            {
+                "word": "その日",
+                "reading": "そのひ",
+                "meaning": "that day"
+            },
+            {
+                "word": "三日",
+                "reading": "みっか",
+                "meaning": "the third day of the month"
+            },
+            {
+                "word": "十五日",
+                "reading": "じゅうごにち",
+                "meaning": "the fifteenth day of the month"
+            },
+            {
+                "word": "日よう日",
+                "reading": "にちようび",
+                "meaning": "Sunday"
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "kanji": "一",
+        "meaning": "one",
+        "kun_yomi": "ひと(つ)",
+        "on_yomi": [
+            "イチ",
+            "イッ"
+        ],
+        "vocabulary": [
+            {
+                "word": "一つ",
+                "reading": "ひとつ",
+                "meaning": "one"
+            },
+            {
+                "word": "一人",
+                "reading": "ひとり",
+                "meaning": "one person"
+            },
+            {
+                "word": "一日",
+                "reading": "いちにち",
+                "meaning": "one day"
+            },
+            {
+                "word": "一日",
+                "reading": "ついたち",
+                "meaning": "the first day of the month"
+            },
+            {
+                "word": "一分",
+                "reading": "いっぷん",
+                "meaning": "one minute"
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "kanji": "二",
+        "meaning": "two",
+        "kun_yomi": "ふた(つ)",
+        "on_yomi": [
+            "ニ"
+        ],
+        "vocabulary": [
+            {
+                "word": "二つ",
+                "reading": "ふたつ",
+                "meaning": "two"
+            },
+            {
+                "word": "二日",
+                "reading": "ふつか",
+                "meaning": "two days; the second day of the month"
+            },
+            {
+                "word": "二人",
+                "reading": "ふたり",
+                "meaning": "two people"
+            },
+            {
+                "word": "二時間",
+                "reading": "にじかん",
+                "meaning": "two hours"
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "kanji": "三",
+        "meaning": "three",
+        "kun_yomi": "みっ(つ)",
+        "on_yomi": [
+            "サン"
+        ],
+        "vocabulary": [
+            {
+                "word": "三つ",
+                "reading": "みっつ",
+                "meaning": "three"
+            },
+            {
+                "word": "三日",
+                "reading": "みっか",
+                "meaning": "three days; the third day of the month"
+            },
+            {
+                "word": "三人",
+                "reading": "さんにん",
+                "meaning": "three people"
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "kanji": "四",
+        "meaning": "four",
+        "kun_yomi": "よっ(つ), よん, よ",
+        "on_yomi": [
+            "シ"
+        ],
+        "vocabulary": [
+            {
+                "word": "四つ",
+                "reading": "よっつ",
+                "meaning": "four"
+            },
+            {
+                "word": "四日",
+                "reading": "よっか",
+                "meaning": "four days; the fourth day of the month"
+            },
+            {
+                "word": "四回",
+                "reading": "よんかい",
+                "meaning": "four times"
+            },
+            {
+                "word": "四人",
+                "reading": "よにん",
+                "meaning": "four people"
+            },
+            {
+                "word": "四月",
+                "reading": "しがつ",
+                "meaning": "April"
+            }
+        ]
+    },
+    {
+        "id": 7,
+        "kanji": "五",
+        "meaning": "five",
+        "kun_yomi": "いつ(つ)",
+        "on_yomi": [
+            "ゴ"
+        ],
+        "vocabulary": [
+            {
+                "word": "五つ",
+                "reading": "いつつ",
+                "meaning": "five"
+            },
+            {
+                "word": "五日",
+                "reading": "いつか",
+                "meaning": "five days; the fifth day of the month"
+            },
+            {
+                "word": "五人",
+                "reading": "ごにん",
+                "meaning": "five people"
+            }
+        ]
+    },
+    {
+        "id": 8,
+        "kanji": "六",
+        "meaning": "six",
+        "kun_yomi": "むっ(つ)",
+        "on_yomi": [
+            "ロク"
+        ],
+        "vocabulary": [
+            {
+                "word": "六つ",
+                "reading": "むっつ",
+                "meaning": "six"
+            },
+            {
+                "word": "六日",
+                "reading": "むいか",
+                "meaning": "six days; the sixth day of the month"
+            },
+            {
+                "word": "六人",
+                "reading": "ろくにん",
+                "meaning": "six people"
+            }
+        ]
+    },
+    {
+        "id": 9,
+        "kanji": "七",
+        "meaning": "seven",
+        "kun_yomi": "なな(つ), なな",
+        "on_yomi": [
+            "シチ"
+        ],
+        "vocabulary": [
+            {
+                "word": "七つ",
+                "reading": "ななつ",
+                "meaning": "seven"
+            },
+            {
+                "word": "七回",
+                "reading": "ななかい",
+                "meaning": "seven times"
+            },
+            {
+                "word": "七日",
+                "reading": "なのか",
+                "meaning": "seven days; the seventh day of the month"
+            },
+            {
+                "word": "七人",
+                "reading": "しちにん",
+                "meaning": "seven people"
+            }
+        ]
+    },
+    {
+        "id": 10,
+        "kanji": "八",
+        "meaning": "eight",
+        "kun_yomi": "やっ(つ)",
+        "on_yomi": [
+            "ハチ"
+        ],
+        "vocabulary": [
+            {
+                "word": "八つ",
+                "reading": "やっつ",
+                "meaning": "eight"
+            },
+            {
+                "word": "八日",
+                "reading": "ようか",
+                "meaning": "eight days; the eighth day of the month"
+            },
+            {
+                "word": "八人",
+                "reading": "はちにん",
+                "meaning": "eight people"
+            }
+        ]
+    },
+    {
+        "id": 11,
+        "kanji": "九",
+        "meaning": "nine",
+        "kun_yomi": "ここの(つ)",
+        "on_yomi": [
+            "キュウ",
+            "ク"
+        ],
+        "vocabulary": [
+            {
+                "word": "九つ",
+                "reading": "ここのつ",
+                "meaning": "nine"
+            },
+            {
+                "word": "九日",
+                "reading": "ここのか",
+                "meaning": "nine days; the ninth day of the month"
+            },
+            {
+                "word": "九人",
+                "reading": "きゅうにん",
+                "meaning": "nine people"
+            },
+            {
+                "word": "九月",
+                "reading": "くがつ",
+                "meaning": "September"
+            }
+        ]
+    },
+    {
+        "id": 12,
+        "kanji": "十",
+        "meaning": "ten",
+        "kun_yomi": "とお",
+        "on_yomi": [
+            "ジュウ"
+        ],
+        "vocabulary": [
+            {
+                "word": "十",
+                "reading": "とお",
+                "meaning": "ten"
+            },
+            {
+                "word": "十日",
+                "reading": "とおか",
+                "meaning": "ten days; the tenth day of the month"
+            },
+            {
+                "word": "十人",
+                "reading": "じゅうにん",
+                "meaning": "ten people"
+            }
+        ]
+    },
+    {
+        "id": 13,
+        "kanji": "月",
+        "meaning": "moon; month",
+        "kun_yomi": "つき",
+        "on_yomi": [
+            "ゲツ",
+            "ガツ"
+        ],
+        "vocabulary": [
+            {
+                "word": "月",
+                "reading": "つき",
+                "meaning": "moon; month"
+            },
+            {
+                "word": "月よう日",
+                "reading": "げつようび",
+                "meaning": "Monday"
+            },
+            {
+                "word": "一か月",
+                "reading": "いっかげつ",
+                "meaning": "one month"
+            },
+            {
+                "word": "四月",
+                "reading": "しがつ",
+                "meaning": "April"
+            }
+        ]
+    },
+    {
+        "id": 14,
+        "kanji": "火",
+        "meaning": "fire",
+        "kun_yomi": "ひ",
+        "on_yomi": [
+            "カ"
+        ],
+        "vocabulary": [
+            {
+                "word": "火",
+                "reading": "ひ",
+                "meaning": "fire"
+            },
+            {
+                "word": "火よう日",
+                "reading": "かようび",
+                "meaning": "Tuesday"
+            }
+        ]
+    },
+    {
+        "id": 15,
+        "kanji": "水",
+        "meaning": "water",
+        "kun_yomi": "みず",
+        "on_yomi": [
+            "スイ"
+        ],
+        "vocabulary": [
+            {
+                "word": "水",
+                "reading": "みず",
+                "meaning": "water"
+            },
+            {
+                "word": "水よう日",
+                "reading": "すいようび",
+                "meaning": "Wednesday"
+            }
+        ]
+    },
+    {
+        "id": 16,
+        "kanji": "木",
+        "meaning": "tree; wood",
+        "kun_yomi": "き",
+        "on_yomi": [
+            "モク"
+        ],
+        "vocabulary": [
+            {
+                "word": "木",
+                "reading": "き",
+                "meaning": "tree; wood"
+            },
+            {
+                "word": "木よう日",
+                "reading": "もくようび",
+                "meaning": "Thursday"
+            }
+        ]
+    },
+    {
+        "id": 17,
+        "kanji": "金",
+        "meaning": "gold; money",
+        "kun_yomi": "かね",
+        "on_yomi": [
+            "キン"
+        ],
+        "vocabulary": [
+            {
+                "word": "お金",
+                "reading": "おかね",
+                "meaning": "money"
+            },
+            {
+                "word": "金",
+                "reading": "きん",
+                "meaning": "gold"
+            },
+            {
+                "word": "金よう日",
+                "reading": "きんようび",
+                "meaning": "Friday"
+            }
+        ]
+    },
+    {
+        "id": 18,
+        "kanji": "土",
+        "meaning": "soil; earth; ground",
+        "kun_yomi": "つち",
+        "on_yomi": [
+            "ド"
+        ],
+        "vocabulary": [
+            {
+                "word": "土よう日",
+                "reading": "どようび",
+                "meaning": "Saturday"
+            }
+        ]
+    },
+    {
+        "id": 19,
+        "kanji": "百",
+        "meaning": "hundred",
+        "kun_yomi": "",
+        "on_yomi": [
+            "ヒャク"
+        ],
+        "vocabulary": [
+            {
+                "word": "百円",
+                "reading": "ひゃくえん",
+                "meaning": "one hundred yen"
+            }
+        ]
+    },
+    {
+        "id": 20,
+        "kanji": "千",
+        "meaning": "thousand",
+        "kun_yomi": "",
+        "on_yomi": [
+            "セン"
+        ],
+        "vocabulary": [
+            {
+                "word": "千円",
+                "reading": "せんえん",
+                "meaning": "one thousand yen"
+            }
+        ]
+    },
+    {
+        "id": 21,
+        "kanji": "万",
+        "meaning": "ten thousand",
+        "kun_yomi": "",
+        "on_yomi": [
+            "マン"
+        ],
+        "vocabulary": [
+            {
+                "word": "三万円",
+                "reading": "さんまんえん",
+                "meaning": "thirty thousand yen"
+            }
+        ]
+    },
+    {
+        "id": 22,
+        "kanji": "円",
+        "meaning": "yen; circle",
+        "kun_yomi": "",
+        "on_yomi": [
+            "エン"
+        ],
+        "vocabulary": [
+            {
+                "word": "百円",
+                "reading": "ひゃくえん",
+                "meaning": "one hundred yen"
+            }
+        ]
+    },
+    {
+        "id": 23,
+        "kanji": "行",
+        "meaning": "go",
+        "kun_yomi": "い(きます)",
+        "on_yomi": [
+            "コウ"
+        ],
+        "vocabulary": [
+            {
+                "word": "行きます",
+                "reading": "いきます",
+                "meaning": "go"
+            },
+            {
+                "word": "銀行",
+                "reading": "ぎんこう",
+                "meaning": "bank"
+            }
+        ]
+    },
+    {
+        "id": 24,
+        "kanji": "来",
+        "meaning": "come",
+        "kun_yomi": "き(ます)",
+        "on_yomi": [
+            "ライ"
+        ],
+        "vocabulary": [
+            {
+                "word": "来ます",
+                "reading": "きます",
+                "meaning": "come"
+            },
+            {
+                "word": "来月",
+                "reading": "らいげつ",
+                "meaning": "next month"
+            }
+        ]
+    },
+    {
+        "id": 25,
+        "kanji": "休",
+        "meaning": "rest",
+        "kun_yomi": "やす(みます)",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "休みます",
+                "reading": "やすみます",
+                "meaning": "rest; have a day off; be absent"
+            },
+            {
+                "word": "休み",
+                "reading": "やすみ",
+                "meaning": "holiday; vacation"
+            }
+        ]
+    },
+    {
+        "id": 26,
+        "kanji": "見",
+        "meaning": "see; look; watch",
+        "kun_yomi": "み(ます), み(せます)",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "見ます",
+                "reading": "みます",
+                "meaning": "see; look; watch"
+            },
+            {
+                "word": "見せます",
+                "reading": "みせます",
+                "meaning": "show"
+            }
+        ]
+    },
+    {
+        "id": 27,
+        "kanji": "今",
+        "meaning": "now",
+        "kun_yomi": "いま",
+        "on_yomi": [
+            "コン"
+        ],
+        "vocabulary": [
+            {
+                "word": "今",
+                "reading": "いま",
+                "meaning": "now"
+            },
+            {
+                "word": "今月",
+                "reading": "こんげつ",
+                "meaning": "this month"
+            },
+            {
+                "word": "今日",
+                "reading": "きょう",
+                "meaning": "today"
+            }
+        ]
+    },
+    {
+        "id": 28,
+        "kanji": "大",
+        "meaning": "big; large",
+        "kun_yomi": "おお(きい)",
+        "on_yomi": [
+            "ダイ"
+        ],
+        "vocabulary": [
+            {
+                "word": "大きい",
+                "reading": "おおきい",
+                "meaning": "big"
+            },
+            {
+                "word": "大学",
+                "reading": "だいがく",
+                "meaning": "university"
+            },
+            {
+                "word": "大人",
+                "reading": "おとな",
+                "meaning": "adult"
+            }
+        ]
+    },
+    {
+        "id": 29,
+        "kanji": "小",
+        "meaning": "small; little",
+        "kun_yomi": "ちい(さい)",
+        "on_yomi": [
+            "ショウ"
+        ],
+        "vocabulary": [
+            {
+                "word": "小さい",
+                "reading": "ちいさい",
+                "meaning": "small"
+            },
+            {
+                "word": "小学校",
+                "reading": "しょうがっこう",
+                "meaning": "elementary school"
+            }
+        ]
+    },
+    {
+        "id": 30,
+        "kanji": "上",
+        "meaning": "up; on; above",
+        "kun_yomi": "うえ",
+        "on_yomi": [
+            "ジョウ"
+        ],
+        "vocabulary": [
+            {
+                "word": "上",
+                "reading": "うえ",
+                "meaning": "on; above"
+            },
+            {
+                "word": "上手",
+                "reading": "じょうず",
+                "meaning": "good at; skillful"
+            }
+        ]
+    },
+    {
+        "id": 31,
+        "kanji": "下",
+        "meaning": "under; below",
+        "kun_yomi": "した",
+        "on_yomi": [
+            "カ"
+        ],
+        "vocabulary": [
+            {
+                "word": "下",
+                "reading": "した",
+                "meaning": "under"
+            },
+            {
+                "word": "地下鉄",
+                "reading": "ちかてつ",
+                "meaning": "subway; underground"
+            }
+        ]
+    },
+    {
+        "id": 32,
+        "kanji": "中",
+        "meaning": "inside; middle",
+        "kun_yomi": "なか",
+        "on_yomi": [
+            "チュウ"
+        ],
+        "vocabulary": [
+            {
+                "word": "中",
+                "reading": "なか",
+                "meaning": "inside"
+            },
+            {
+                "word": "中国",
+                "reading": "ちゅうごく",
+                "meaning": "China"
+            },
+            {
+                "word": "一日中",
+                "reading": "いちにちじゅう",
+                "meaning": "all day long"
+            }
+        ]
+    },
+    {
+        "id": 33,
+        "kanji": "右",
+        "meaning": "right",
+        "kun_yomi": "みぎ",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "右",
+                "reading": "みぎ",
+                "meaning": "right"
+            }
+        ]
+    },
+    {
+        "id": 34,
+        "kanji": "左",
+        "meaning": "left",
+        "kun_yomi": "ひだり",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "左",
+                "reading": "ひだり",
+                "meaning": "left"
+            }
+        ]
+    },
+    {
+        "id": 35,
+        "kanji": "山",
+        "meaning": "mountain",
+        "kun_yomi": "やま",
+        "on_yomi": [
+            "サン"
+        ],
+        "vocabulary": [
+            {
+                "word": "山",
+                "reading": "やま",
+                "meaning": "mountain"
+            },
+            {
+                "word": "ふじ山",
+                "reading": "ふじさん",
+                "meaning": "Mt. Fuji"
+            }
+        ]
+    },
+    {
+        "id": 36,
+        "kanji": "川",
+        "meaning": "river",
+        "kun_yomi": "かわ",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "川",
+                "reading": "かわ",
+                "meaning": "river"
+            }
+        ]
+    },
+    {
+        "id": 37,
+        "kanji": "白",
+        "meaning": "white",
+        "kun_yomi": "しろ(い), しろ",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "白い",
+                "reading": "しろい",
+                "meaning": "white (adj.)"
+            },
+            {
+                "word": "白",
+                "reading": "しろ",
+                "meaning": "white (noun)"
+            }
+        ]
+    },
+    {
+        "id": 38,
+        "kanji": "本",
+        "meaning": "book; origin; counter for long objects",
+        "kun_yomi": "",
+        "on_yomi": [
+            "ホン"
+        ],
+        "vocabulary": [
+            {
+                "word": "本",
+                "reading": "ほん",
+                "meaning": "book"
+            },
+            {
+                "word": "九本",
+                "reading": "きゅうほん",
+                "meaning": "nine pieces (long object)"
+            },
+            {
+                "word": "日本",
+                "reading": "にほん",
+                "meaning": "Japan"
+            }
+        ]
+    },
+    {
+        "id": 39,
+        "kanji": "子",
+        "meaning": "child",
+        "kun_yomi": "こ",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "子ども",
+                "reading": "こども",
+                "meaning": "child"
+            },
+            {
+                "word": "子どもたち",
+                "reading": "こどもたち",
+                "meaning": "children"
+            },
+            {
+                "word": "この子",
+                "reading": "このこ",
+                "meaning": "this child"
+            }
+        ]
+    },
+    {
+        "id": 40,
+        "kanji": "男",
+        "meaning": "man; male",
+        "kun_yomi": "おとこ",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "男",
+                "reading": "おとこ",
+                "meaning": "man"
+            },
+            {
+                "word": "男の子",
+                "reading": "おとこのこ",
+                "meaning": "boy"
+            }
+        ]
+    },
+    {
+        "id": 41,
+        "kanji": "女",
+        "meaning": "woman; female",
+        "kun_yomi": "おんな",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "女",
+                "reading": "おんな",
+                "meaning": "woman"
+            },
+            {
+                "word": "女の子",
+                "reading": "おんなのこ",
+                "meaning": "girl"
+            }
+        ]
+    },
+    {
+        "id": 42,
+        "kanji": "父",
+        "meaning": "father",
+        "kun_yomi": "ちち",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "父",
+                "reading": "ちち",
+                "meaning": "(my) father"
+            },
+            {
+                "word": "お父さん",
+                "reading": "おとうさん",
+                "meaning": "(someone's) father"
+            }
+        ]
+    },
+    {
+        "id": 43,
+        "kanji": "母",
+        "meaning": "mother",
+        "kun_yomi": "はは",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "母",
+                "reading": "はは",
+                "meaning": "(my) mother"
+            },
+            {
+                "word": "お母さん",
+                "reading": "おかあさん",
+                "meaning": "(someone's) mother"
+            }
+        ]
+    },
+    {
+        "id": 44,
+        "kanji": "友",
+        "meaning": "friend",
+        "kun_yomi": "とも",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "友だち",
+                "reading": "ともだち",
+                "meaning": "friend"
+            }
+        ]
+    },
+    {
+        "id": 45,
+        "kanji": "先",
+        "meaning": "earlier; ahead; previous",
+        "kun_yomi": "さき",
+        "on_yomi": [
+            "セン"
+        ],
+        "vocabulary": [
+            {
+                "word": "先に",
+                "reading": "さきに",
+                "meaning": "earlier"
+            },
+            {
+                "word": "先月",
+                "reading": "せんげつ",
+                "meaning": "last month"
+            }
+        ]
+    },
+    {
+        "id": 46,
+        "kanji": "生",
+        "meaning": "be born; life; teacher",
+        "kun_yomi": "う(まれます)",
+        "on_yomi": [
+            "セイ"
+        ],
+        "vocabulary": [
+            {
+                "word": "生まれます",
+                "reading": "うまれます",
+                "meaning": "be born"
+            },
+            {
+                "word": "先生",
+                "reading": "せんせい",
+                "meaning": "teacher"
+            }
+        ]
+    },
+    {
+        "id": 47,
+        "kanji": "学",
+        "meaning": "learn; study",
+        "kun_yomi": "",
+        "on_yomi": [
+            "ガク"
+        ],
+        "vocabulary": [
+            {
+                "word": "学生",
+                "reading": "がくせい",
+                "meaning": "student"
+            },
+            {
+                "word": "小学生",
+                "reading": "しょうがくせい",
+                "meaning": "elementary school children"
+            },
+            {
+                "word": "中学生",
+                "reading": "ちゅうがくせい",
+                "meaning": "junior high school student"
+            },
+            {
+                "word": "大学",
+                "reading": "だいがく",
+                "meaning": "university; college"
+            },
+            {
+                "word": "大学生",
+                "reading": "だいがくせい",
+                "meaning": "university student"
+            }
+        ]
+    },
+    {
+        "id": 48,
+        "kanji": "校",
+        "meaning": "school",
+        "kun_yomi": "",
+        "on_yomi": [
+            "コウ"
+        ],
+        "vocabulary": [
+            {
+                "word": "学校",
+                "reading": "がっこう",
+                "meaning": "school"
+            },
+            {
+                "word": "小学校",
+                "reading": "しょうがっこう",
+                "meaning": "elementary school"
+            },
+            {
+                "word": "中学校",
+                "reading": "ちゅうがっこう",
+                "meaning": "junior high school"
+            }
+        ]
+    },
+    {
+        "id": 49,
+        "kanji": "何",
+        "meaning": "what; how many",
+        "kun_yomi": "なに, なん",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "何",
+                "reading": "なに",
+                "meaning": "what"
+            },
+            {
+                "word": "何",
+                "reading": "なん",
+                "meaning": "what"
+            },
+            {
+                "word": "何人",
+                "reading": "なんにん",
+                "meaning": "how many people"
+            }
+        ]
+    },
+    {
+        "id": 50,
+        "kanji": "時",
+        "meaning": "time; when; hour",
+        "kun_yomi": "とき",
+        "on_yomi": [
+            "ジ"
+        ],
+        "vocabulary": [
+            {
+                "word": "時",
+                "reading": "とき",
+                "meaning": "when; time"
+            },
+            {
+                "word": "時々",
+                "reading": "ときどき",
+                "meaning": "sometimes"
+            },
+            {
+                "word": "一時",
+                "reading": "いちじ",
+                "meaning": "one o'clock"
+            },
+            {
+                "word": "時計",
+                "reading": "とけい",
+                "meaning": "clock; watch"
+            }
+        ]
+    },
+    {
+        "id": 51,
+        "kanji": "間",
+        "meaning": "between; interval; time",
+        "kun_yomi": "あいだ",
+        "on_yomi": [
+            "カン"
+        ],
+        "vocabulary": [
+            {
+                "word": "間",
+                "reading": "あいだ",
+                "meaning": "between"
+            },
+            {
+                "word": "時間",
+                "reading": "じかん",
+                "meaning": "time"
+            },
+            {
+                "word": "二時間",
+                "reading": "にじかん",
+                "meaning": "two hours"
+            }
+        ]
+    },
+    {
+        "id": 52,
+        "kanji": "分",
+        "meaning": "divide; minute; part",
+        "kun_yomi": "",
+        "on_yomi": [
+            "フン",
+            "プン",
+            "ブン"
+        ],
+        "vocabulary": [
+            {
+                "word": "五分",
+                "reading": "ごふん",
+                "meaning": "five minutes"
+            },
+            {
+                "word": "十分",
+                "reading": "じゅっぷん",
+                "meaning": "ten minutes"
+            }
+        ]
+    },
+    {
+        "id": 53,
+        "kanji": "半",
+        "meaning": "half",
+        "kun_yomi": "",
+        "on_yomi": [
+            "ハン"
+        ],
+        "vocabulary": [
+            {
+                "word": "八時半",
+                "reading": "はちじはん",
+                "meaning": "half past eight"
+            },
+            {
+                "word": "半分",
+                "reading": "はんぶん",
+                "meaning": "half"
+            }
+        ]
+    },
+    {
+        "id": 54,
+        "kanji": "毎",
+        "meaning": "every",
+        "kun_yomi": "",
+        "on_yomi": [
+            "マイ"
+        ],
+        "vocabulary": [
+            {
+                "word": "毎日",
+                "reading": "まいにち",
+                "meaning": "every day"
+            },
+            {
+                "word": "毎月",
+                "reading": "まいつき",
+                "meaning": "every month"
+            }
+        ]
+    },
+    {
+        "id": 55,
+        "kanji": "年",
+        "meaning": "year; age",
+        "kun_yomi": "とし",
+        "on_yomi": [
+            "ネン"
+        ],
+        "vocabulary": [
+            {
+                "word": "年",
+                "reading": "とし",
+                "meaning": "year; age"
+            },
+            {
+                "word": "今年",
+                "reading": "ことし",
+                "meaning": "this year"
+            },
+            {
+                "word": "毎年",
+                "reading": "まいとし/まいねん",
+                "meaning": "every year"
+            },
+            {
+                "word": "2003年",
+                "reading": "2003ねん",
+                "meaning": "the year of 2003"
+            },
+            {
+                "word": "来年",
+                "reading": "らいねん",
+                "meaning": "next year"
+            },
+            {
+                "word": "三年(間)",
+                "reading": "さんねん(かん)",
+                "meaning": "three years"
+            }
+        ]
+    },
+    {
+        "id": 56,
+        "kanji": "前",
+        "meaning": "before; front",
+        "kun_yomi": "まえ",
+        "on_yomi": [
+            "ゼン"
+        ],
+        "vocabulary": [
+            {
+                "word": "前",
+                "reading": "まえ",
+                "meaning": "before; in front of"
+            },
+            {
+                "word": "三年前",
+                "reading": "さんねんまえ",
+                "meaning": "three years ago"
+            },
+            {
+                "word": "午前",
+                "reading": "ごぜん",
+                "meaning": "morning; a.m."
+            }
+        ]
+    },
+    {
+        "id": 57,
+        "kanji": "後",
+        "meaning": "after; behind; later",
+        "kun_yomi": "うし(ろ), あと",
+        "on_yomi": [
+            "ゴ"
+        ],
+        "vocabulary": [
+            {
+                "word": "後ろ",
+                "reading": "うしろ",
+                "meaning": "behind"
+            },
+            {
+                "word": "後で",
+                "reading": "あとで",
+                "meaning": "later"
+            },
+            {
+                "word": "一年後",
+                "reading": "いちねんご",
+                "meaning": "one year after"
+            },
+            {
+                "word": "午後",
+                "reading": "ごご",
+                "meaning": "afternoon; p.m."
+            }
+        ]
+    },
+    {
+        "id": 58,
+        "kanji": "午",
+        "meaning": "noon",
+        "kun_yomi": "",
+        "on_yomi": [
+            "ゴ"
+        ],
+        "vocabulary": [
+            {
+                "word": "午前",
+                "reading": "ごぜん",
+                "meaning": "morning; a.m."
+            },
+            {
+                "word": "午後",
+                "reading": "ごご",
+                "meaning": "afternoon; p.m."
+            }
+        ]
+    },
+    {
+        "id": 59,
+        "kanji": "名",
+        "meaning": "name",
+        "kun_yomi": "な",
+        "on_yomi": [
+            "メイ"
+        ],
+        "vocabulary": [
+            {
+                "word": "名前",
+                "reading": "なまえ",
+                "meaning": "name"
+            },
+            {
+                "word": "有名",
+                "reading": "ゆうめい",
+                "meaning": "famous"
+            }
+        ]
+    },
+    {
+        "id": 60,
+        "kanji": "車",
+        "meaning": "car; vehicle",
+        "kun_yomi": "くるま",
+        "on_yomi": [
+            "シャ"
+        ],
+        "vocabulary": [
+            {
+                "word": "車",
+                "reading": "くるま",
+                "meaning": "car"
+            },
+            {
+                "word": "電車",
+                "reading": "でんしゃ",
+                "meaning": "train"
+            }
+        ]
+    },
+    {
+        "id": 61,
+        "kanji": "天",
+        "meaning": "heaven; sky",
+        "kun_yomi": "",
+        "on_yomi": [
+            "テン"
+        ],
+        "vocabulary": [
+            {
+                "word": "天気",
+                "reading": "てんき",
+                "meaning": "weather"
+            }
+        ]
+    },
+    {
+        "id": 62,
+        "kanji": "気",
+        "meaning": "spirit; mood; air",
+        "kun_yomi": "",
+        "on_yomi": [
+            "キ"
+        ],
+        "vocabulary": [
+            {
+                "word": "天気",
+                "reading": "てんき",
+                "meaning": "weather"
+            },
+            {
+                "word": "電気",
+                "reading": "でんき",
+                "meaning": "electricity"
+            }
+        ]
+    },
+    {
+        "id": 63,
+        "kanji": "電",
+        "meaning": "electricity",
+        "kun_yomi": "",
+        "on_yomi": [
+            "デン"
+        ],
+        "vocabulary": [
+            {
+                "word": "電気",
+                "reading": "でんき",
+                "meaning": "electricity"
+            },
+            {
+                "word": "電車",
+                "reading": "でんしゃ",
+                "meaning": "train"
+            },
+            {
+                "word": "電話",
+                "reading": "でんわ",
+                "meaning": "telephone"
+            }
+        ]
+    },
+    {
+        "id": 64,
+        "kanji": "話",
+        "meaning": "speak; talk; story",
+        "kun_yomi": "はな(します), はなし",
+        "on_yomi": [
+            "ワ"
+        ],
+        "vocabulary": [
+            {
+                "word": "話します",
+                "reading": "はなします",
+                "meaning": "speak; talk; tell"
+            },
+            {
+                "word": "話",
+                "reading": "はなし",
+                "meaning": "story"
+            },
+            {
+                "word": "電話",
+                "reading": "でんわ",
+                "meaning": "telephone"
+            }
+        ]
+    },
+    {
+        "id": 65,
+        "kanji": "食",
+        "meaning": "eat; food",
+        "kun_yomi": "た(べます)",
+        "on_yomi": [
+            "ショク"
+        ],
+        "vocabulary": [
+            {
+                "word": "食べます",
+                "reading": "たべます",
+                "meaning": "eat"
+            },
+            {
+                "word": "食堂",
+                "reading": "しょくどう",
+                "meaning": "dining room"
+            }
+        ]
+    },
+    {
+        "id": 66,
+        "kanji": "聞",
+        "meaning": "hear; listen; ask",
+        "kun_yomi": "き(きます)",
+        "on_yomi": [
+            "ブン"
+        ],
+        "vocabulary": [
+            {
+                "word": "聞きます",
+                "reading": "ききます",
+                "meaning": "hear; listen; ask"
+            },
+            {
+                "word": "新聞",
+                "reading": "しんぶん",
+                "meaning": "newspaper"
+            }
+        ]
+    },
+    {
+        "id": 67,
+        "kanji": "書",
+        "meaning": "write",
+        "kun_yomi": "か(きます)",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "書きます",
+                "reading": "かきます",
+                "meaning": "write"
+            }
+        ]
+    },
+    {
+        "id": 68,
+        "kanji": "読",
+        "meaning": "read",
+        "kun_yomi": "よ(みます)",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "読みます",
+                "reading": "よみます",
+                "meaning": "read"
+            }
+        ]
+    },
+    {
+        "id": 69,
+        "kanji": "国",
+        "meaning": "country",
+        "kun_yomi": "くに",
+        "on_yomi": [
+            "コク"
+        ],
+        "vocabulary": [
+            {
+                "word": "国",
+                "reading": "くに",
+                "meaning": "country"
+            },
+            {
+                "word": "中国",
+                "reading": "ちゅうごく",
+                "meaning": "China"
+            }
+        ]
+    },
+    {
+        "id": 70,
+        "kanji": "外",
+        "meaning": "outside; foreign",
+        "kun_yomi": "そと",
+        "on_yomi": [
+            "ガイ"
+        ],
+        "vocabulary": [
+            {
+                "word": "外",
+                "reading": "そと",
+                "meaning": "outside"
+            },
+            {
+                "word": "外国",
+                "reading": "がいこく",
+                "meaning": "foreign country"
+            },
+            {
+                "word": "外国人",
+                "reading": "がいこくじん",
+                "meaning": "foreigner"
+            }
+        ]
+    },
+    {
+        "id": 71,
+        "kanji": "語",
+        "meaning": "language; word",
+        "kun_yomi": "",
+        "on_yomi": [
+            "ゴ"
+        ],
+        "vocabulary": [
+            {
+                "word": "日本語",
+                "reading": "にほんご",
+                "meaning": "Japanese (language)"
+            },
+            {
+                "word": "英語",
+                "reading": "えいご",
+                "meaning": "English (language)"
+            }
+        ]
+    },
+    {
+        "id": 72,
+        "kanji": "入",
+        "meaning": "enter; put in",
+        "kun_yomi": "い(れます), はい(ります)",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "入れます",
+                "reading": "いれます",
+                "meaning": "put in"
+            },
+            {
+                "word": "入ります",
+                "reading": "はいります",
+                "meaning": "enter"
+            }
+        ]
+    },
+    {
+        "id": 73,
+        "kanji": "出",
+        "meaning": "exit; leave; go out; take out",
+        "kun_yomi": "だ(します), で(ます)",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "出します",
+                "reading": "だします",
+                "meaning": "take out; send; hand in"
+            },
+            {
+                "word": "出ます",
+                "reading": "でます",
+                "meaning": "leave"
+            },
+            {
+                "word": "出かけます",
+                "reading": "でかけます",
+                "meaning": "go out"
+            }
+        ]
+    },
+    {
+        "id": 74,
+        "kanji": "雨",
+        "meaning": "rain",
+        "kun_yomi": "あめ",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "雨",
+                "reading": "あめ",
+                "meaning": "rain"
+            }
+        ]
+    },
+    {
+        "id": 75,
+        "kanji": "東",
+        "meaning": "east",
+        "kun_yomi": "ひがし",
+        "on_yomi": [
+            "トウ"
+        ],
+        "vocabulary": [
+            {
+                "word": "東",
+                "reading": "ひがし",
+                "meaning": "east"
+            },
+            {
+                "word": "東京",
+                "reading": "とうきょう",
+                "meaning": "Tokyo"
+            }
+        ]
+    },
+    {
+        "id": 76,
+        "kanji": "西",
+        "meaning": "west",
+        "kun_yomi": "にし",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "西",
+                "reading": "にし",
+                "meaning": "west"
+            }
+        ]
+    },
+    {
+        "id": 77,
+        "kanji": "南",
+        "meaning": "south",
+        "kun_yomi": "みなみ",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "南",
+                "reading": "みなみ",
+                "meaning": "south"
+            }
+        ]
+    },
+    {
+        "id": 78,
+        "kanji": "北",
+        "meaning": "north",
+        "kun_yomi": "きた",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "北",
+                "reading": "きた",
+                "meaning": "north"
+            }
+        ]
+    },
+    {
+        "id": 79,
+        "kanji": "長",
+        "meaning": "long; leader",
+        "kun_yomi": "なが(い)",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "長い",
+                "reading": "ながい",
+                "meaning": "long"
+            }
+        ]
+    },
+    {
+        "id": 80,
+        "kanji": "高",
+        "meaning": "high; expensive",
+        "kun_yomi": "たか(い)",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "高い",
+                "reading": "たかい",
+                "meaning": "high; expensive"
+            }
+        ]
+    },
+    {
+        "id": 81,
+        "kanji": "口",
+        "meaning": "mouth",
+        "kun_yomi": "くち",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "口",
+                "reading": "くち",
+                "meaning": "mouth"
+            },
+            {
+                "word": "入口",
+                "reading": "いりぐち",
+                "meaning": "entrance"
+            },
+            {
+                "word": "出口",
+                "reading": "でぐち",
+                "meaning": "exit"
+            }
+        ]
+    },
+    {
+        "id": 82,
+        "kanji": "目",
+        "meaning": "eye",
+        "kun_yomi": "め",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "目",
+                "reading": "め",
+                "meaning": "eye"
+            }
+        ]
+    },
+    {
+        "id": 83,
+        "kanji": "手",
+        "meaning": "hand",
+        "kun_yomi": "て",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "手",
+                "reading": "て",
+                "meaning": "hand; arm"
+            },
+            {
+                "word": "切手",
+                "reading": "きって",
+                "meaning": "stamp"
+            },
+            {
+                "word": "上手",
+                "reading": "じょうず",
+                "meaning": "skillful"
+            },
+            {
+                "word": "下手",
+                "reading": "へた",
+                "meaning": "poor; unskillful"
+            }
+        ]
+    },
+    {
+        "id": 84,
+        "kanji": "足",
+        "meaning": "foot; leg",
+        "kun_yomi": "あし",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "足",
+                "reading": "あし",
+                "meaning": "foot; leg"
+            }
+        ]
+    },
+    {
+        "id": 85,
+        "kanji": "近",
+        "meaning": "near; close",
+        "kun_yomi": "ちか(い)",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "近い",
+                "reading": "ちかい",
+                "meaning": "close"
+            },
+            {
+                "word": "近く",
+                "reading": "ちかく",
+                "meaning": "neighborhood"
+            }
+        ]
+    },
+    {
+        "id": 86,
+        "kanji": "有",
+        "meaning": "exist; have",
+        "kun_yomi": "あ(ります)",
+        "on_yomi": [
+            "ユウ"
+        ],
+        "vocabulary": [
+            {
+                "word": "有ります",
+                "reading": "あります",
+                "meaning": "exist"
+            },
+            {
+                "word": "有名",
+                "reading": "ゆうめい",
+                "meaning": "famous"
+            }
+        ]
+    },
+    {
+        "id": 87,
+        "kanji": "花",
+        "meaning": "flower",
+        "kun_yomi": "はな",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "花",
+                "reading": "はな",
+                "meaning": "flower"
+            },
+            {
+                "word": "花屋",
+                "reading": "はなや",
+                "meaning": "flower shop"
+            },
+            {
+                "word": "花火",
+                "reading": "はなび",
+                "meaning": "fireworks"
+            }
+        ]
+    },
+    {
+        "id": 88,
+        "kanji": "赤",
+        "meaning": "red",
+        "kun_yomi": "あか(い), あか",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "赤い",
+                "reading": "あかい",
+                "meaning": "red (adj.)"
+            },
+            {
+                "word": "赤",
+                "reading": "あか",
+                "meaning": "red (noun)"
+            },
+            {
+                "word": "赤ちゃん",
+                "reading": "あかちゃん",
+                "meaning": "baby"
+            }
+        ]
+    },
+    {
+        "id": 89,
+        "kanji": "紙",
+        "meaning": "paper",
+        "kun_yomi": "かみ",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "紙",
+                "reading": "かみ",
+                "meaning": "paper"
+            },
+            {
+                "word": "手紙",
+                "reading": "てがみ",
+                "meaning": "letter"
+            }
+        ]
+    },
+    {
+        "id": 90,
+        "kanji": "買",
+        "meaning": "buy",
+        "kun_yomi": "か(います)",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "買います",
+                "reading": "かいます",
+                "meaning": "buy"
+            },
+            {
+                "word": "買いもの",
+                "reading": "かいもの",
+                "meaning": "shopping"
+            }
+        ]
+    },
+    {
+        "id": 91,
+        "kanji": "朝",
+        "meaning": "morning",
+        "kun_yomi": "あさ",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "朝",
+                "reading": "あさ",
+                "meaning": "morning"
+            },
+            {
+                "word": "毎朝",
+                "reading": "まいあさ",
+                "meaning": "every morning"
+            },
+            {
+                "word": "今朝",
+                "reading": "けさ",
+                "meaning": "this morning"
+            }
+        ]
+    },
+    {
+        "id": 92,
+        "kanji": "昼",
+        "meaning": "noon; daytime",
+        "kun_yomi": "ひる",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "昼",
+                "reading": "ひる",
+                "meaning": "noon"
+            },
+            {
+                "word": "昼ごはん",
+                "reading": "ひるごはん",
+                "meaning": "lunch"
+            }
+        ]
+    },
+    {
+        "id": 93,
+        "kanji": "夕",
+        "meaning": "evening",
+        "kun_yomi": "ゆう",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "夕がた",
+                "reading": "ゆうがた",
+                "meaning": "evening"
+            }
+        ]
+    },
+    {
+        "id": 94,
+        "kanji": "夜",
+        "meaning": "night",
+        "kun_yomi": "よる",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "夜",
+                "reading": "よる",
+                "meaning": "night"
+            }
+        ]
+    },
+    {
+        "id": 95,
+        "kanji": "私",
+        "meaning": "I; me",
+        "kun_yomi": "わたし, わたくし",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "私",
+                "reading": "わたし",
+                "meaning": "I"
+            }
+        ]
+    },
+    {
+        "id": 96,
+        "kanji": "家",
+        "meaning": "house; home",
+        "kun_yomi": "いえ",
+        "on_yomi": [
+            "カ"
+        ],
+        "vocabulary": [
+            {
+                "word": "家",
+                "reading": "いえ",
+                "meaning": "house"
+            },
+            {
+                "word": "家族",
+                "reading": "かぞく",
+                "meaning": "family"
+            }
+        ]
+    },
+    {
+        "id": 97,
+        "kanji": "会",
+        "meaning": "meet; society",
+        "kun_yomi": "あ(います)",
+        "on_yomi": [
+            "カイ"
+        ],
+        "vocabulary": [
+            {
+                "word": "会います",
+                "reading": "あいます",
+                "meaning": "see (a person)"
+            },
+            {
+                "word": "会社",
+                "reading": "かいしゃ",
+                "meaning": "company"
+            }
+        ]
+    },
+    {
+        "id": 98,
+        "kanji": "社",
+        "meaning": "company; shrine",
+        "kun_yomi": "",
+        "on_yomi": [
+            "シャ"
+        ],
+        "vocabulary": [
+            {
+                "word": "会社",
+                "reading": "かいしゃ",
+                "meaning": "company"
+            }
+        ]
+    },
+    {
+        "id": 99,
+        "kanji": "店",
+        "meaning": "store; shop",
+        "kun_yomi": "みせ",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "店",
+                "reading": "みせ",
+                "meaning": "store"
+            }
+        ]
+    },
+    {
+        "id": 100,
+        "kanji": "飲",
+        "meaning": "drink",
+        "kun_yomi": "の(みます)",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "飲みます",
+                "reading": "のみます",
+                "meaning": "drink"
+            }
+        ]
+    },
+    {
+        "id": 101,
+        "kanji": "多",
+        "meaning": "many; much",
+        "kun_yomi": "おお(い)",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "多い",
+                "reading": "おおい",
+                "meaning": "a lot of"
+            }
+        ]
+    },
+    {
+        "id": 102,
+        "kanji": "少",
+        "meaning": "few; little",
+        "kun_yomi": "すこ(し), すく(ない)",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "少し",
+                "reading": "すこし",
+                "meaning": "a little"
+            },
+            {
+                "word": "少ない",
+                "reading": "すくない",
+                "meaning": "not many/much"
+            }
+        ]
+    },
+    {
+        "id": 103,
+        "kanji": "古",
+        "meaning": "old",
+        "kun_yomi": "ふる(い)",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "古い",
+                "reading": "ふるい",
+                "meaning": "old"
+            }
+        ]
+    },
+    {
+        "id": 104,
+        "kanji": "新",
+        "meaning": "new",
+        "kun_yomi": "あたら(しい)",
+        "on_yomi": [
+            "シン"
+        ],
+        "vocabulary": [
+            {
+                "word": "新しい",
+                "reading": "あたらしい",
+                "meaning": "new"
+            },
+            {
+                "word": "新聞",
+                "reading": "しんぶん",
+                "meaning": "newspaper"
+            }
+        ]
+    },
+    {
+        "id": 105,
+        "kanji": "広",
+        "meaning": "wide; spacious",
+        "kun_yomi": "ひろ(い)",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "広い",
+                "reading": "ひろい",
+                "meaning": "spacious; wide"
+            }
+        ]
+    },
+    {
+        "id": 106,
+        "kanji": "安",
+        "meaning": "cheap; peaceful; inexpensive",
+        "kun_yomi": "やす(い)",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "安い",
+                "reading": "やすい",
+                "meaning": "inexpensive"
+            }
+        ]
+    },
+    {
+        "id": 107,
+        "kanji": "立",
+        "meaning": "stand; set up",
+        "kun_yomi": "た(ちます)",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "立ちます",
+                "reading": "たちます",
+                "meaning": "stand"
+            }
+        ]
+    },
+    {
+        "id": 108,
+        "kanji": "知",
+        "meaning": "know; wisdom",
+        "kun_yomi": "し(ります)",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "知ります",
+                "reading": "しります",
+                "meaning": "know"
+            }
+        ]
+    },
+    {
+        "id": 109,
+        "kanji": "言",
+        "meaning": "say; word",
+        "kun_yomi": "い(います), こと",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "言います",
+                "reading": "いいます",
+                "meaning": "say; tell"
+            },
+            {
+                "word": "言葉",
+                "reading": "ことば",
+                "meaning": "word; language"
+            }
+        ]
+    },
+    {
+        "id": 110,
+        "kanji": "思",
+        "meaning": "think",
+        "kun_yomi": "おも(います)",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "思います",
+                "reading": "おもいます",
+                "meaning": "think"
+            }
+        ]
+    },
+    {
+        "id": 111,
+        "kanji": "歩",
+        "meaning": "walk",
+        "kun_yomi": "ある(きます)",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "歩きます",
+                "reading": "あるきます",
+                "meaning": "walk"
+            }
+        ]
+    },
+    {
+        "id": 112,
+        "kanji": "走",
+        "meaning": "run",
+        "kun_yomi": "はし(ります)",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "走ります",
+                "reading": "はしります",
+                "meaning": "run"
+            }
+        ]
+    },
+    {
+        "id": 113,
+        "kanji": "住",
+        "meaning": "dwell; live",
+        "kun_yomi": "す(みます)",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "住みます",
+                "reading": "すみます",
+                "meaning": "live"
+            }
+        ]
+    },
+    {
+        "id": 114,
+        "kanji": "空",
+        "meaning": "sky; empty",
+        "kun_yomi": "そら",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "空",
+                "reading": "そら",
+                "meaning": "sky"
+            }
+        ]
+    },
+    {
+        "id": 115,
+        "kanji": "週",
+        "meaning": "week",
+        "kun_yomi": "",
+        "on_yomi": [
+            "シュウ"
+        ],
+        "vocabulary": [
+            {
+                "word": "週",
+                "reading": "しゅう",
+                "meaning": "week"
+            },
+            {
+                "word": "来週",
+                "reading": "らいしゅう",
+                "meaning": "next week"
+            },
+            {
+                "word": "今週",
+                "reading": "こんしゅう",
+                "meaning": "this week"
+            },
+            {
+                "word": "二週間",
+                "reading": "にしゅうかん",
+                "meaning": "two weeks"
+            }
+        ]
+    },
+    {
+        "id": 116,
+        "kanji": "魚",
+        "meaning": "fish",
+        "kun_yomi": "さかな",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "魚",
+                "reading": "さかな",
+                "meaning": "fish"
+            },
+            {
+                "word": "魚屋",
+                "reading": "さかなや",
+                "meaning": "fish store"
+            }
+        ]
+    },
+    {
+        "id": 117,
+        "kanji": "耳",
+        "meaning": "ear",
+        "kun_yomi": "みみ",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "耳",
+                "reading": "みみ",
+                "meaning": "ear"
+            }
+        ]
+    },
+    {
+        "id": 118,
+        "kanji": "銀",
+        "meaning": "silver",
+        "kun_yomi": "",
+        "on_yomi": [
+            "ギン"
+        ],
+        "vocabulary": [
+            {
+                "word": "銀",
+                "reading": "ぎん",
+                "meaning": "silver"
+            },
+            {
+                "word": "銀行",
+                "reading": "ぎんこう",
+                "meaning": "bank"
+            }
+        ]
+    },
+    {
+        "id": 119,
+        "kanji": "道",
+        "meaning": "road; way; street",
+        "kun_yomi": "みち",
+        "on_yomi": [
+            ""
+        ],
+        "vocabulary": [
+            {
+                "word": "道",
+                "reading": "みち",
+                "meaning": "road; street"
+            }
+        ]
+    },
+    {
+        "id": 120,
+        "kanji": "駅",
+        "meaning": "station",
+        "kun_yomi": "",
+        "on_yomi": [
+            "エキ"
+        ],
+        "vocabulary": [
+            {
+                "word": "駅",
+                "reading": "えき",
+                "meaning": "station"
+            }
+        ]
+    }
+]

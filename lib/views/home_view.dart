@@ -1,0 +1,94 @@
+import 'package:flutter/material.dart';
+import 'package:nekogo/view_model/kenji_viewmodel.dart';
+import 'package:nekogo/view_model/vocab_viewmodel.dart';
+import 'package:nekogo/views/kenji_view.dart';
+import 'package:nekogo/views/lesson_view.dart';
+import 'package:provider/provider.dart';
+
+class HomeView extends StatefulWidget {
+  const HomeView({super.key});
+
+  @override
+  State<HomeView> createState() => _HomeViewState();
+}
+
+class _HomeViewState extends State<HomeView> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<VocabViewmodel>().getAllLesson();
+    context.read<KenjiViewmodel>().loadData();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Home Page"), centerTitle: true),
+      body: Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            CardButton(
+              title: "学",
+              label: "Kenji",
+              onClick: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const KenjiView()),
+                );
+              },
+            ),
+            CardButton(
+              title: "語",
+              label: "Vocabulary",
+              onClick: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => VocabsView()),
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class CardButton extends StatelessWidget {
+  const CardButton({
+    super.key,
+    required this.title,
+    required this.label,
+    required this.onClick,
+  });
+  final String title;
+  final String label;
+  final VoidCallback onClick;
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 150,
+      height: 150,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20),
+        onTap: onClick,
+        child: Card(
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(fontSize: 42, fontWeight: FontWeight.bold),
+                ),
+                Text(label),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
