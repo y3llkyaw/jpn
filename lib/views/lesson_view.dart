@@ -1,25 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:nekogo/view_model/vocab_viewmodel.dart';
-import 'package:nekogo/views/vocabs_view.dart';
+import 'package:nekogo/views/vocabs_views_v2.dart';
 import 'package:provider/provider.dart';
 
-class VocabsView extends StatefulWidget {
-  const VocabsView({super.key});
+class LessonView extends StatefulWidget {
+  const LessonView({super.key});
 
   @override
-  State<VocabsView> createState() => _VocabsViewState();
+  State<LessonView> createState() => _LessonViewState();
 }
 
-class _VocabsViewState extends State<VocabsView> {
+class _LessonViewState extends State<LessonView> {
   @override
   void initState() {
-    context.read<VocabViewmodel>().getAllLesson();
     super.initState();
+    Provider.of<VocabViewmodel>(context, listen: false).getAllLesson();
   }
 
   @override
   Widget build(BuildContext context) {
-    final homeViewModel = Provider.of<VocabViewmodel>(context);
+    final viewModel = Provider.of<VocabViewmodel>(context);
 
     return Scaffold(
       appBar: AppBar(title: Text("Vocabularies Page"), centerTitle: true),
@@ -28,17 +28,14 @@ class _VocabsViewState extends State<VocabsView> {
           await context.read<VocabViewmodel>().getAllLesson();
         },
         child: ListView.builder(
-          itemCount: homeViewModel.vocabs.length,
+          itemCount: viewModel.vocabsBatch.length,
           itemBuilder: (context, index) => ListTile(
             title: Text("Lesson ${index + 1}"),
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute(
                 builder: (context) {
-                  return LessonView(
-                    vocabularies: homeViewModel.vocabs[index],
-                    lessonNo: index + 1,
-                  );
+                  return VocabsViewV2(lessonNo: index + 1);
                 },
               ),
             ),

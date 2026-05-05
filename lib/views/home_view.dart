@@ -26,28 +26,40 @@ class _HomeViewState extends State<HomeView> {
       appBar: AppBar(title: Text("Home Page"), centerTitle: true),
       body: Padding(
         padding: const EdgeInsets.all(20.0),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            CardButton(
-              title: "学",
-              label: "Kenji",
-              onClick: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const KenjiView()),
-                );
-              },
-            ),
-            CardButton(
-              title: "語",
-              label: "Vocabulary",
-              onClick: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => VocabsView()),
-                );
-              },
+            Center(
+              child: Wrap(
+                runAlignment: WrapAlignment.center,
+                spacing: 20,
+                runSpacing: 20,
+                children: [
+                  CardButton(
+                    title: "学",
+                    label: "Kenji",
+                    onClick: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const KenjiView(),
+                        ),
+                      );
+                    },
+                  ),
+                  CardButton(
+                    title: "語",
+                    label: "Vocabulary",
+                    onClick: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => LessonView()),
+                      );
+                    },
+                  ),
+                  CardButton(title: "語", label: "Vocabulary", onClick: () {}),
+                ],
+              ),
             ),
           ],
         ),

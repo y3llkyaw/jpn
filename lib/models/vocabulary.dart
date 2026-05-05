@@ -1,6 +1,7 @@
 import 'package:nekogo/models/enums.dart';
 
 class Vocabulary {
+  final int? id;
   final String word;
   final String? kanji;
   final String? romaji;
@@ -11,6 +12,7 @@ class Vocabulary {
   final VocabType type;
 
   const Vocabulary({
+    required this.id,
     required this.word,
     required this.kanji,
     required this.romaji,
@@ -32,6 +34,7 @@ class Vocabulary {
     }
 
     return Vocabulary(
+      id: map['order'] as int?,
       word: map['word'] as String? ?? '',
       kanji: map['kanji'] as String? ?? '',
       romaji: map['romaji'] as String? ?? '',

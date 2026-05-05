@@ -1,204 +1,139 @@
-import 'dart:developer';
-
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flip_card/flip_card.dart';
 import 'package:flutter/material.dart';
 import 'package:nekogo/helpers/helper.dart';
 import 'package:nekogo/models/vocabulary.dart';
 import 'package:nekogo/services/tts_service.dart';
+import 'package:nekogo/view_model/vocab_viewmodel.dart';
+import 'package:nekogo/views/widgets/bottom_sheets.dart';
+import 'package:provider/provider.dart';
 
-class LessonView extends StatefulWidget {
-  const LessonView({
-    super.key,
-    required this.vocabularies,
-    required this.lessonNo,
-  });
+class VocabsViewV2 extends StatefulWidget {
+  const VocabsViewV2({super.key, required this.lessonNo});
   final int lessonNo;
-  final List<Vocabulary> vocabularies;
 
   @override
-  State<LessonView> createState() => _LessonViewState();
+  State<VocabsViewV2> createState() => _VocabsViewV2State();
 }
 
-class _LessonViewState extends State<LessonView>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _animationController;
-  late TtsService _ttsService;
-  var speechRate = 0.5;
-  int page = 1;
-  bool isExample = false;
-
-  late List<Vocabulary> viewVocabs;
-  final CarouselSliderController carouselController =
-      CarouselSliderController();
-
-  late List<GlobalKey<FlipCardState>> cardKeys;
-
+class _VocabsViewV2State extends State<VocabsViewV2> {
   @override
   void initState() {
     super.initState();
-    viewVocabs = widget.vocabularies.toList();
-    cardKeys = List.generate(
-      viewVocabs.length,
-      (_) => GlobalKey<FlipCardState>(),
-    );
-    _ttsService = TtsService();
-    _animationController = AnimationController(
-      vsync: this,
-      duration: Duration(milliseconds: 300),
-    );
-  }
-
-  @override
-  void dispose() {
-    _animationController.dispose();
-    super.dispose();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<VocabViewmodel>().setCurrentVocab(widget.lessonNo);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.watch<VocabViewmodel>();
     return Scaffold(
-      appBar: AppBar(
-        title: Text("Lesson ${widget.lessonNo}"),
-        centerTitle: true,
-      ),
-      body: RefreshIndicator(
-        onRefresh: () async {
-          log("refresh");
-        },
-        child: page == 0
-            ? ListView.builder(
-                itemCount: widget.vocabularies.length,
-                itemBuilder: (context, index) {
-                  final vocab = widget.vocabularies[index];
-                  return ListTile(
-                    isThreeLine: true,
-                    leading: Text("${index + 1}"),
-                    title: Text(vocab.word),
-                    subtitle: Text(vocab.meaning),
-                    trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Chip(label: Text(Helper.vocabTypeToString(vocab.type))),
-                      ],
-                    ),
-                  );
-                },
-              )
-            : Column(
-                spacing: 10,
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: EdgeInsetsGeometry.only(
-                      left: MediaQuery.of(context).size.width / 20,
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        Icon(Icons.speed),
-                        Expanded(
-                          child: Slider(
-                            label: "Speech Rate",
-                            value: speechRate,
-                            onChanged: (value) {
-                              setState(() {
-                                speechRate = value;
-                                _ttsService.flutterTts.setSpeechRate(value);
-                              });
-                            },
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Wrap(
-                    alignment: WrapAlignment.end,
-                    spacing: 10,
-                    runSpacing: 10,
+      appBar: AppBar(title: Text("Vocab")),
+      body: viewModel.pageIndex == 0
+          ? ListView.builder(
+              itemCount: viewModel.viewVocabs?.length ?? 0,
+              itemBuilder: (context, index) {
+                final vocab = viewModel.viewVocabs![index];
+                return ListTile(
+                  isThreeLine: true,
+                  leading: Text("${index + 1}"),
+                  title: Text(vocab.word),
+                  subtitle: Text(vocab.meaning),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text("speak exp"),
-                          Switch(
-                            value: isExample,
-                            onChanged: (value) {
-                              setState(() {
-                                isExample = value;
-                              });
-                            },
-                          ),
-                        ],
-                      ),
-                      ElevatedButton.icon(
-                        icon: Icon(Icons.shuffle),
-                        label: Text("shuffle"),
-                        onPressed: () {
-                          setState(() {
-                            viewVocabs.shuffle();
-                          });
-                        },
-                      ),
-                      ElevatedButton.icon(
-                        label: Text("reset view"),
-                        icon: Icon(Icons.refresh),
-                        onPressed: () {
-                          setState(() {
-                            viewVocabs = widget.vocabularies.toList();
-                          });
-                        },
-                      ),
+                      Chip(label: Text(Helper.vocabTypeToString(vocab.type))),
                     ],
                   ),
-                  Expanded(
-                    flex: 2,
-                    child: CarouselSlider.builder(
-                      carouselController: carouselController,
-                      itemCount: viewVocabs.length,
-                      itemBuilder: (context, index, fa) {
-                        final vocab = viewVocabs[index];
-                        return VocabFlashCard(
-                          cardKey: cardKeys[index],
-                          vocab: vocab,
-                          index: index,
-                          ttsService: _ttsService,
-                        );
-                      },
-                      options: CarouselOptions(
-                        enlargeCenterPage: true,
-                        height: MediaQuery.of(context).size.height / 1.8,
-                        enlargeFactor: 0.3,
-                        viewportFraction: 0.9,
-                        aspectRatio: 1,
-                        onPageChanged: (int index, reason) {
-                          if (index != 0) {
-                            if (cardKeys[index - 1].currentState?.isFront ==
-                                false) {
-                              cardKeys[index - 1].currentState!.toggleCard();
-                            }
-                          }
-                          if (isExample) {
-                            _ttsService.speak(
-                              viewVocabs[index].example?.split("\n").first ??
-                                  "",
-                            );
-                          } else {
-                            _ttsService.speak(viewVocabs[index].word);
-                          }
-                        },
+                );
+              },
+            )
+          : Column(
+              children: [
+                SwitchListTile(
+                  title: Text("Speak Example"),
+                  value: viewModel.isSpeakExample,
+                  onChanged: (v) {
+                    viewModel.toggleSpeakExample();
+                  },
+                ),
+                Padding(
+                  padding: EdgeInsetsGeometry.symmetric(horizontal: 30),
+                  child: Row(
+                    children: [
+                      Icon(Icons.speed),
+                      Expanded(
+                        child: Slider(
+                          value: viewModel.speechRate,
+                          divisions: 10,
+                          onChanged: (value) {
+                            viewModel.setSpeechRate(value);
+                          },
+                        ),
+                      ),
+                      Text(viewModel.speechRate.toStringAsFixed(1)),
+                    ],
+                  ),
+                ),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    SizedBox(width: 12),
+                    Expanded(
+                      child: ElevatedButton.icon(
+                        onPressed: () => viewModel.shuffle(),
+                        label: Text("Shuffle"),
+                        icon: Icon(Icons.shuffle),
                       ),
                     ),
+                    SizedBox(width: 12),
+                    Expanded(
+                      child: ElevatedButton.icon(
+                        onPressed: () => viewModel.resetVocabs(),
+                        label: Text("Reset"),
+                        icon: Icon(Icons.refresh),
+                      ),
+                    ),
+                    SizedBox(width: 12),
+                  ],
+                ),
+                Expanded(
+                  child: CarouselSlider.builder(
+                    options: CarouselOptions(
+                      onPageChanged: (index, reason) {
+                        if (viewModel.isSpeakExample) {
+                          viewModel.ttsService.speak(
+                            "${viewModel.viewVocabs![index].word} : ${viewModel.viewVocabs![index].example ?? ""}",
+                          );
+                        } else {
+                          viewModel.ttsService.speak(
+                            viewModel.viewVocabs![index].word,
+                          );
+                        }
+                      },
+                      aspectRatio: 1,
+                      height: MediaQuery.of(context).size.height / 2.5,
+                    ),
+                    itemCount: 10,
+                    itemBuilder: (context, index, real) {
+                      return VocabFlashCard(
+                        vocab: viewModel.viewVocabs![index],
+                        index: index,
+                        ttsService: viewModel.ttsService,
+                        cardKey: viewModel.cardKeys[index],
+                        lessonNo: widget.lessonNo,
+                      );
+                    },
                   ),
-                ],
-              ),
-      ),
+                ),
+              ],
+            ),
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: page,
+        currentIndex: viewModel.pageIndex,
         onTap: (value) {
-          setState(() {
-            page = value;
-          });
+          viewModel.changePageIndex(value);
         },
         items: [
           BottomNavigationBarItem(icon: Icon(Icons.list), label: "List"),
@@ -217,12 +152,15 @@ class VocabFlashCard extends StatelessWidget {
   final int? index;
   final TtsService ttsService;
   final GlobalKey<FlipCardState> cardKey;
+  final int lessonNo;
+
   const VocabFlashCard({
     required this.cardKey,
     super.key,
     required this.vocab,
     required this.index,
     required this.ttsService,
+    required this.lessonNo,
   });
 
   @override
@@ -297,6 +235,21 @@ class VocabFlashCard extends StatelessWidget {
                               ),
                             ),
                           ],
+                        ),
+                        IconButton(
+                          onPressed: () {
+                            showBottomSheet(
+                              context: context,
+                              builder: (context) {
+                                return BottomSheets(vocab: vocab);
+                              },
+                            );
+                            // context.read<VocabViewmodel>().updateVocab(
+                            //   vocab,
+                            //   lessonNo,
+                            // );
+                          },
+                          icon: Icon(Icons.report),
                         ),
                         Spacer(),
 

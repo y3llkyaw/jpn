@@ -17,5 +17,21 @@ class VocabServices {
         .toList();
   }
 
+  Future<void> updateVocab(Vocabulary vocab, int lessonNo) async {
+    final QuerySnapshot querySnapshot = await _db
+        .collection('vocabulary')
+        .doc('lesson$lessonNo')
+        .collection('vocabularies')
+        .where('order', isEqualTo: vocab.id)
+        .get();
+    print(querySnapshot.docs.first.id);
+    await _db
+        .collection('vocabulary')
+        .doc('lesson$lessonNo')
+        .collection('vocabularies')
+        .doc(querySnapshot.docs.first.id)
+        .update(vocab.toMap());
+  }
+
   void test() {}
 }
