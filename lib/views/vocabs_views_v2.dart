@@ -2,6 +2,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flip_card/flip_card.dart';
 import 'package:flutter/material.dart';
 import 'package:nekogo/helpers/helper.dart';
+import 'package:nekogo/models/enums.dart';
 import 'package:nekogo/models/vocabulary.dart';
 import 'package:nekogo/services/tts_service.dart';
 import 'package:nekogo/view_model/vocab_viewmodel.dart';
@@ -29,22 +30,126 @@ class _VocabsViewV2State extends State<VocabsViewV2> {
   Widget build(BuildContext context) {
     final viewModel = context.watch<VocabViewmodel>();
     return Scaffold(
-      appBar: AppBar(title: Text("Vocab")),
+      appBar: AppBar(
+        title: Text("Vocab"),
+        actions: [Row(mainAxisSize: MainAxisSize.min, children: [
+             
+            ],
+          )],
+      ),
       body: viewModel.pageIndex == 0
           ? ListView.builder(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               itemCount: viewModel.viewVocabs?.length ?? 0,
               itemBuilder: (context, index) {
                 final vocab = viewModel.viewVocabs![index];
-                return ListTile(
-                  isThreeLine: true,
-                  leading: Text("${index + 1}"),
-                  title: Text(vocab.word),
-                  subtitle: Text(vocab.meaning),
-                  trailing: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Chip(label: Text(Helper.vocabTypeToString(vocab.type))),
-                    ],
+                final typeColor = Helper.vocabTypeToColor(vocab.type);
+                return Card(
+                  margin: const EdgeInsets.symmetric(vertical: 5),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(14),
+                    onTap: () => viewModel.ttsService.speak(vocab.word),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          // Index badge
+                          Container(
+                            width: 28,
+                            alignment: Alignment.center,
+                            child: Text(
+                              '${index + 1}',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.grey[500],
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          // Left: Japanese word + romaji
+                          Expanded(
+                            flex: 2,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Text(
+                                  vocab.word,
+                                  style: TextStyle(
+                                    fontSize: 22,
+                                    fontWeight: FontWeight.w700,
+                                    height: 1.2,
+                                  ),
+                                ),
+                                if ((vocab.romaji ?? '').isNotEmpty)
+                                  Text(
+                                    vocab.romaji!,
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: Colors.grey[500],
+                                      letterSpacing: 0.4,
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          // Right: meaning + type chip
+                          Expanded(
+                            flex: 2,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Text(
+                                  vocab.meaning,
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 2,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: typeColor.withOpacity(0.12),
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: Text(
+                                    Helper.vocabTypeToString(vocab.type),
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w600,
+                                      color: typeColor,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          // Edit button
+                          IconButton(
+                            icon: const Icon(Icons.edit_outlined, size: 18),
+                            onPressed: () {
+                              showModalBottomSheet(
+                                context: context,
+                                isScrollControlled: true,
+                                builder: (context) => BottomSheets(
+                                  vocab: vocab,
+                                  lessonNo: widget.lessonNo,
+                                ),
+                              );
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 );
               },
@@ -99,6 +204,34 @@ class _VocabsViewV2State extends State<VocabsViewV2> {
                     SizedBox(width: 12),
                   ],
                 ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  mainAxisSize: MainAxisSize.max,
+                  children: [
+                    Text("Filter"),
+                    DropdownButton<FilterType?>(
+                      value: viewModel.filterType,
+                      items: [
+                        DropdownMenuItem(value: null, child: Text("All")),
+                        DropdownMenuItem(
+                          value: FilterType.noun,
+                          child: Text("Noun"),
+                        ),
+                        DropdownMenuItem(
+                          value: FilterType.verb,
+                          child: Text("Verbs"),
+                        ),
+                        DropdownMenuItem(
+                          value: FilterType.adji,
+                          child: Text("Adjective"),
+                        ),
+                      ],
+                      onChanged: (v) {
+                        viewModel.changeFilterType(v);
+                      },
+                    ),
+                  ],
+                ),
                 Expanded(
                   child: CarouselSlider.builder(
                     options: CarouselOptions(
@@ -113,16 +246,16 @@ class _VocabsViewV2State extends State<VocabsViewV2> {
                           );
                         }
                       },
+                      enlargeCenterPage: true,
                       aspectRatio: 1,
-                      height: MediaQuery.of(context).size.height / 2.5,
+                      height: MediaQuery.of(context).size.height / 1.3,
                     ),
-                    itemCount: 10,
+                    itemCount: viewModel.viewVocabs?.length ?? 0,
                     itemBuilder: (context, index, real) {
                       return VocabFlashCard(
                         vocab: viewModel.viewVocabs![index],
                         index: index,
                         ttsService: viewModel.ttsService,
-                        cardKey: viewModel.cardKeys[index],
                         lessonNo: widget.lessonNo,
                       );
                     },
@@ -151,11 +284,9 @@ class VocabFlashCard extends StatelessWidget {
   final Vocabulary vocab;
   final int? index;
   final TtsService ttsService;
-  final GlobalKey<FlipCardState> cardKey;
   final int lessonNo;
 
   const VocabFlashCard({
-    required this.cardKey,
     super.key,
     required this.vocab,
     required this.index,
@@ -165,207 +296,194 @@ class VocabFlashCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () {
-        ttsService.speak(vocab.word);
-        // cardKey.currentState!.toggleCard();
-      },
-      child: FlipCard(
-        key: cardKey,
-        front: Container(
-          margin: EdgeInsets.symmetric(horizontal: 5, vertical: 10),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(24),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.05),
-                blurRadius: 15,
-                spreadRadius: 2,
-                offset: Offset(0, 8),
-              ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(24),
-            child: Column(
-              children: [
-                // Top Color Accent Line
-                Container(
-                  height: 8,
-                  color: Helper.vocabTypeToColor(vocab.type),
-                ),
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.max,
-                      children: [
-                        // Index and Type Badge
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              index != null ? "#${index! + 1}" : "",
-                              style: TextStyle(
-                                color: Colors.grey[400],
-                                fontWeight: FontWeight.bold,
-                                fontSize: 16,
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 6,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Helper.vocabTypeToColor(
-                                  vocab.type,
-                                ).withOpacity(0.15),
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Text(
-                                Helper.vocabTypeToString(vocab.type),
-                                style: TextStyle(
-                                  color: Helper.vocabTypeToColor(vocab.type),
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 12,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        IconButton(
-                          onPressed: () {
-                            showBottomSheet(
-                              context: context,
-                              builder: (context) {
-                                return BottomSheets(vocab: vocab);
-                              },
-                            );
-                            // context.read<VocabViewmodel>().updateVocab(
-                            //   vocab,
-                            //   lessonNo,
-                            // );
-                          },
-                          icon: Icon(Icons.report),
-                        ),
-                        Spacer(),
-
-                        // Target Word (Largest, highest contrast)
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            vocab.word,
+    return FlipCard(
+      front: Container(
+        margin: EdgeInsets.symmetric(horizontal: 5, vertical: 10),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(24),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 15,
+              spreadRadius: 2,
+              offset: Offset(0, 8),
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(24),
+          child: Column(
+            children: [
+              // Top Color Accent Line
+              Container(height: 8, color: Helper.vocabTypeToColor(vocab.type)),
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.max,
+                    children: [
+                      // Index and Type Badge
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            index != null ? "#${index! + 1}" : "",
                             style: TextStyle(
-                              fontSize: 44,
+                              color: Colors.grey[400],
                               fontWeight: FontWeight.bold,
-                              color: Colors.black87,
-                              letterSpacing: 1.2,
+                              fontSize: 16,
                             ),
                           ),
-                        ),
-                        SizedBox(height: 8),
+                          Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Helper.vocabTypeToColor(
+                                vocab.type,
+                              ).withOpacity(0.15),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Text(
+                              Helper.vocabTypeToString(vocab.type),
+                              style: TextStyle(
+                                color: Helper.vocabTypeToColor(vocab.type),
+                                fontWeight: FontWeight.bold,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      IconButton(
+                        onPressed: () {
+                          showModalBottomSheet(
+                            context: context,
+                            isScrollControlled: true,
+                            builder: (context) {
+                              return BottomSheets(
+                                vocab: vocab,
+                                lessonNo: lessonNo,
+                              );
+                            },
+                          );
+                        },
+                        icon: Icon(Icons.report),
+                      ),
+                      Spacer(),
 
-                        // Pronunciation (Muted)
-                        Text(
-                          vocab.romaji ?? '',
+                      // Target Word (Largest, highest contrast)
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          vocab.word,
                           style: TextStyle(
-                            fontSize: 18,
-                            color: Colors.grey[500],
-                            fontWeight: FontWeight.w500,
+                            fontSize: 44,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black87,
+                            letterSpacing: 1.2,
                           ),
                         ),
-                        Spacer(),
-                      ],
-                    ),
+                      ),
+                      SizedBox(height: 8),
+
+                      // Pronunciation (Muted)
+                      Text(
+                        vocab.romaji ?? '',
+                        style: TextStyle(
+                          fontSize: 18,
+                          color: Colors.grey[500],
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      Spacer(),
+                    ],
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
+      ),
 
-        back: Container(
-          margin: EdgeInsets.symmetric(horizontal: 5, vertical: 10),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(24),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.05),
-                blurRadius: 15,
-                spreadRadius: 2,
-                offset: Offset(0, 8),
-              ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(24),
-            child: Column(
-              children: [
-                // Top Color Accent Line
-                Container(
-                  height: 8,
-                  color: Helper.vocabTypeToColor(vocab.type),
-                ),
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.max,
-                      children: [
-                        Spacer(),
-                        // Meaning
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            vocab.reading ?? "",
-                            style: TextStyle(
-                              fontSize: 44,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black87,
-                              letterSpacing: 1.2,
-                            ),
-                          ),
-                        ),
-                        Text(
-                          vocab.meaning,
-                          textAlign: TextAlign.center,
+      back: Container(
+        margin: EdgeInsets.symmetric(horizontal: 5, vertical: 10),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(24),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 15,
+              spreadRadius: 2,
+              offset: Offset(0, 8),
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(24),
+          child: Column(
+            children: [
+              // Top Color Accent Line
+              Container(height: 8, color: Helper.vocabTypeToColor(vocab.type)),
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.max,
+                    children: [
+                      Spacer(),
+                      // Meaning
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          vocab.reading ?? "",
                           style: TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.w600,
+                            fontSize: 44,
+                            fontWeight: FontWeight.bold,
                             color: Colors.black87,
+                            letterSpacing: 1.2,
                           ),
                         ),
-                        SizedBox(height: 24),
+                      ),
+                      Text(
+                        vocab.meaning,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black87,
+                        ),
+                      ),
+                      SizedBox(height: 24),
 
-                        // Example context
-                        if (vocab.example != null)
-                          Expanded(
-                            child: SingleChildScrollView(
-                              child: Text(
-                                vocab.example!
-                                    .replaceAll("(", "")
-                                    .replaceAll(")", ""),
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: Colors.grey[700],
-                                  height: 1.4,
-                                ),
+                      // Example context
+                      if (vocab.example != null)
+                        Expanded(
+                          child: SingleChildScrollView(
+                            child: Text(
+                              vocab.example!
+                                  .replaceAll("(", "")
+                                  .replaceAll(")", ""),
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: Colors.grey[700],
+                                height: 1.4,
                               ),
                             ),
                           ),
-                        if (vocab.example == null) Spacer(),
-                      ],
-                    ),
+                        ),
+                      if (vocab.example == null) Spacer(),
+                    ],
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

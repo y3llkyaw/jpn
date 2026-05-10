@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nekogo/services/vocab_services.dart';
 import 'package:nekogo/view_model/vocab_viewmodel.dart';
 import 'package:nekogo/views/vocabs_views_v2.dart';
 import 'package:provider/provider.dart';
@@ -22,10 +23,12 @@ class _LessonViewState extends State<LessonView> {
     final viewModel = Provider.of<VocabViewmodel>(context);
 
     return Scaffold(
-      appBar: AppBar(title: Text("Vocabularies Page"), centerTitle: true),
+      appBar: AppBar(title: Text("Lesson Page"), centerTitle: true),
       body: RefreshIndicator(
         onRefresh: () async {
-          await context.read<VocabViewmodel>().getAllLesson();
+          final VocabServices vs = VocabServices();
+          await vs.getAllVocabs();
+          // await context.read<VocabViewmodel>().getAllLesson();
         },
         child: ListView.builder(
           itemCount: viewModel.vocabsBatch.length,

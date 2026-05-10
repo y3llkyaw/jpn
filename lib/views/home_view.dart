@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nekogo/view_model/kenji_viewmodel.dart';
 import 'package:nekogo/view_model/vocab_viewmodel.dart';
-import 'package:nekogo/views/kenji_view.dart';
+import 'package:nekogo/views/kenji_view_v2.dart';
 import 'package:nekogo/views/lesson_view.dart';
 import 'package:provider/provider.dart';
 
@@ -16,8 +15,9 @@ class _HomeViewState extends State<HomeView> {
   @override
   void initState() {
     super.initState();
-    context.read<VocabViewmodel>().getAllLesson();
-    context.read<KenjiViewmodel>().loadData();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<VocabViewmodel>().getAllLesson();
+    });
   }
 
   @override
@@ -39,12 +39,21 @@ class _HomeViewState extends State<HomeView> {
                     title: "学",
                     label: "Kenji",
                     onClick: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const KenjiView(),
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: const Text('Under the maintainence'),
+                          duration: const Duration(seconds: 2),
+                          behavior: SnackBarBehavior
+                              .floating, // Makes it look like a toast
                         ),
                       );
+
+                      // Navigator.push(
+                      //   context,
+                      //   MaterialPageRoute(
+                      //     builder: (context) => const KenjiView(),
+                      //   ),
+                      // );
                     },
                   ),
                   CardButton(

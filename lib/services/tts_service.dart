@@ -4,13 +4,23 @@ class TtsService {
   final FlutterTts flutterTts = FlutterTts();
 
   TtsService() {
-    flutterTts.setLanguage("ja-JP");
-    flutterTts.setPitch(1);
-    flutterTts.setSpeechRate(0.5);
+    _initialize();
+  }
+
+  Future<void> _initialize() async {
+    await flutterTts.setLanguage("ja-JP");
+    await flutterTts.setPitch(1.0);
+    await flutterTts.setSpeechRate(0.5);
   }
 
   Future<void> speak(String text) async {
-    await flutterTts.stop();
-    await flutterTts.speak(text);
+    try {
+      // Ensure language is set before speaking
+      await flutterTts.setLanguage("ja-JP");
+      await flutterTts.stop();
+      await flutterTts.speak(text);
+    } catch (e) {
+      print("TTS Error: $e");
+    }
   }
 }
