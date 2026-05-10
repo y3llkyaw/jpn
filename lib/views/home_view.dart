@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:nekogo/view_model/kanji_viewmodel.dart';
 import 'package:nekogo/view_model/vocab_viewmodel.dart';
-import 'package:nekogo/views/kenji_view_v2.dart';
+import 'package:nekogo/views/kenji_view.dart';
 import 'package:nekogo/views/lesson_view.dart';
 import 'package:provider/provider.dart';
 
@@ -17,6 +18,7 @@ class _HomeViewState extends State<HomeView> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<VocabViewmodel>().getAllLesson();
+      context.read<KanjiViewmodel>().loadData();
     });
   }
 
@@ -48,12 +50,12 @@ class _HomeViewState extends State<HomeView> {
                         ),
                       );
 
-                      // Navigator.push(
-                      //   context,
-                      //   MaterialPageRoute(
-                      //     builder: (context) => const KenjiView(),
-                      //   ),
-                      // );
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const KenjiView(),
+                        ),
+                      );
                     },
                   ),
                   CardButton(

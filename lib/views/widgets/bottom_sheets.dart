@@ -55,13 +55,16 @@ class _BottomSheetsState extends State<BottomSheets> {
 
     setState(() => _isUpdating = true);
     try {
-      await context.read<VocabViewmodel>().updateVocab(updatedVocab, widget.lessonNo);
+      await context.read<VocabViewmodel>().updateVocab(
+        updatedVocab,
+        widget.lessonNo,
+      );
       if (mounted) Navigator.of(context).pop();
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Update failed: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Update failed: $e')));
       }
     } finally {
       if (mounted) setState(() => _isUpdating = false);
@@ -95,9 +98,9 @@ class _BottomSheetsState extends State<BottomSheets> {
           ),
           Text(
             'Edit Vocabulary',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
           TextField(
             controller: wordController,
@@ -122,7 +125,7 @@ class _BottomSheetsState extends State<BottomSheets> {
             ),
           ),
           DropdownButtonFormField<VocabType>(
-            value: _selectedType,
+            initialValue: _selectedType,
             decoration: const InputDecoration(
               labelText: 'Type',
               border: OutlineInputBorder(),

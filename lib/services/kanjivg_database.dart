@@ -28,22 +28,27 @@ class KanjiVgRow {
   final String svgInner;
 
   /// Returns a complete, standalone SVG string ready for rendering.
-  String get svg => '''<?xml version="1.0" encoding="UTF-8"?>
+  String get svg {
+    final parsedSvgInner = svgInner
+        .replaceAll('ns0:', 'kvg:')
+        .replaceAll('xmlns:ns0=', 'xmlns:kvg=');
+    return '''<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg"
      xmlns:kvg="http://kanjivg.tagaini.net"
      width="109" height="109" viewBox="0 0 109 109">
   <g id="kvg:StrokePaths_$hex"
      style="fill:none;stroke:#000000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;">
-$svgInner
+$parsedSvgInner
   </g>
 </svg>''';
+  }
 
   factory KanjiVgRow.fromMap(Map<String, Object?> map) => KanjiVgRow(
-        hex: map['hex'] as String,
-        character: map['character'] as String,
-        strokes: map['strokes'] as int,
-        svgInner: map['svg_inner'] as String,
-      );
+    hex: map['hex'] as String,
+    character: map['character'] as String,
+    strokes: map['strokes'] as int,
+    svgInner: map['svg_inner'] as String,
+  );
 }
 
 /// Singleton service that copies `kanjivg.db` from assets to the device's
@@ -59,7 +64,7 @@ class KanjiVgDatabase {
   static final KanjiVgDatabase instance = KanjiVgDatabase._();
 
   static const String _assetPath = 'assets/data/kanjivg.db';
-  static const String _dbName    = 'kanjivg.db';
+  static const String _dbName = 'kanjivg.db';
 
   Database? _db;
 
@@ -72,16 +77,21 @@ class KanjiVgDatabase {
   Future<void> init() async {
     if (_db != null) return;
 
-    final dbDir  = await getDatabasesPath();
+    final dbDir = await getDatabasesPath();
     final dbPath = join(dbDir, _dbName);
 
     // Copy the bundled DB the first time (or if it was deleted).
     if (!File(dbPath).existsSync()) {
       log('KanjiVgDatabase: copying asset DB → $dbPath');
       final data = await rootBundle.load(_assetPath);
-      final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+      final bytes = data.buffer.asUint8List(
+        data.offsetInBytes,
+        data.lengthInBytes,
+      );
       await File(dbPath).writeAsBytes(bytes, flush: true);
-      log('KanjiVgDatabase: copy complete (${(bytes.length / 1024 / 1024).toStringAsFixed(2)} MB)');
+      log(
+        'KanjiVgDatabase: copy complete (${(bytes.length / 1024 / 1024).toStringAsFixed(2)} MB)',
+      );
     }
 
     _db = await openDatabase(dbPath, readOnly: true);
@@ -94,7 +104,9 @@ class KanjiVgDatabase {
   }
 
   Future<int> _rowCount() async {
-    final result = await _database.rawQuery('SELECT COUNT(*) as cnt FROM kanji');
+    final result = await _database.rawQuery(
+      'SELECT COUNT(*) as cnt FROM kanji',
+    );
     return result.first['cnt'] as int;
   }
 
@@ -157,8 +169,7 @@ class KanjiVgDatabase {
 
   /// Builds a complete `Map<character, svg>` for a given list of characters.
   /// Efficient: one query per call, not per character.
-  Future<Map<String, String>> svgMapForCharacters(
-      List<String> chars) async {
+  Future<Map<String, String>> svgMapForCharacters(List<String> chars) async {
     if (chars.isEmpty) return {};
 
     final placeholders = List.filled(chars.length, '?').join(',');

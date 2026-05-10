@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nekogo/services/kanjivg_database.dart';
 import 'package:nekogo/theme.dart';
+import 'package:nekogo/view_model/kanji_viewmodel.dart';
 import 'package:nekogo/view_model/lesson_viewmodel.dart';
 import 'package:nekogo/views/home_view.dart';
 import 'package:nekogo/view_model/vocab_viewmodel.dart';
@@ -24,6 +25,7 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => VocabViewmodel()),
         ChangeNotifierProvider(create: (_) => LessonViewmodel()),
+        ChangeNotifierProvider(create: (_) => KanjiViewmodel()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
