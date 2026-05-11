@@ -4,8 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_kanjivg/flutter_kanjivg.dart';
 
 class KenjiAnimationWidget extends StatefulWidget {
-  const KenjiAnimationWidget({super.key, required this.svg});
+  const KenjiAnimationWidget({super.key, required this.svg, this.size = 120});
   final String svg;
+  final double size;
   @override
   State<KenjiAnimationWidget> createState() => _KenjiAnimationWidgetState();
 }
@@ -51,6 +52,11 @@ class _KenjiAnimationWidgetState extends State<KenjiAnimationWidget>
     }
   }
 
+  void replay() {
+    controller?.reset();
+    controller?.forward(from: 0.0);
+  }
+
   @override
   void didUpdateWidget(covariant KenjiAnimationWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -70,26 +76,55 @@ class _KenjiAnimationWidgetState extends State<KenjiAnimationWidget>
   @override
   Widget build(BuildContext context) {
     if (hasError || controller == null) {
+      final cs = Theme.of(context).colorScheme;
       return Container(
-        height: 300,
         margin: const EdgeInsets.only(bottom: 16),
         decoration: BoxDecoration(
-          color: Colors.grey[200],
+          color: cs.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(12),
         ),
-        child: const Center(
+        child: Center(
           child: Text(
             'Unable to load kanji animation',
-            style: TextStyle(color: Colors.grey),
+            style: TextStyle(color: cs.onSurfaceVariant),
           ),
         ),
       );
     }
 
     return Container(
-      height: 300,
+      width: widget.size,
+      height: widget.size,
       margin: const EdgeInsets.only(bottom: 16),
-      child: KanjiCanvas(controller: controller!, size: 260, thickness: 6),
+      child: Stack(
+        alignment: Alignment.bottomRight,
+        children: [
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final size = constraints.maxWidth < constraints.maxHeight
+                  ? constraints.maxWidth
+                  : constraints.maxHeight;
+              return KanjiCanvas(
+                controller: controller!,
+                size: size,
+                thickness: 3,
+                color: Theme.of(context).colorScheme.onSurface,
+                hintColor: Theme.of(
+                  context,
+                ).colorScheme.onSurface.withValues(alpha: 0.2),
+              );
+            },
+          ),
+          Positioned(
+            left: 80,
+            child: IconButton(
+              icon: const Icon(Icons.replay_rounded),
+              onPressed: () => replay(),
+              tooltip: 'Replay Animation',
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

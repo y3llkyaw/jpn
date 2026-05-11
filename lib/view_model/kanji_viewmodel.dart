@@ -7,6 +7,14 @@ class KanjiViewmodel extends ChangeNotifier {
   final KanjiService _kanjiService = KanjiService();
   final KanjiVgDatabase _database = KanjiVgDatabase.instance;
 
+  int _currentPageIndex = 0;
+  int get currentPageIndex => _currentPageIndex;
+
+  void setCurrentPageIndex(int index) {
+    _currentPageIndex = index;
+    notifyListeners();
+  }
+
   List<Kenji> _kenjis = [];
   List<Kenji> get kenjis => _kenjis;
 

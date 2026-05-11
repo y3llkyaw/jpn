@@ -68,7 +68,6 @@ class _HomeViewState extends State<HomeView> {
                       );
                     },
                   ),
-                  CardButton(title: "語", label: "Vocabulary", onClick: () {}),
                 ],
               ),
             ),
