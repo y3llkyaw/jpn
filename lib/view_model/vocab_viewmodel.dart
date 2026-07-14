@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:nekogo/models/enums.dart';
 import 'package:nekogo/models/vocabulary.dart';
@@ -29,11 +28,76 @@ class VocabViewmodel extends ChangeNotifier {
   List<Vocabulary>? _viewVocabs;
   List<Vocabulary>? get viewVocabs => _viewVocabs;
 
+  Map<String, List<Vocabulary>> _categoryVocabs = {
+    "i-adjective": [],
+    "na-adjective": [],
+    "noun": [],
+    "verb1": [],
+    "verb2": [],
+    "verb3": [],
+  };
+  Map<String, List<Vocabulary>> get categoryVocabs => _categoryVocabs;
+
   final TtsService _ttsService = TtsService();
   TtsService get ttsService => _ttsService;
 
   bool _isSpeakExample = false;
   bool get isSpeakExample => _isSpeakExample;
+
+  bool _isAutoPlaying = false;
+  bool get isAutoPlaying => _isAutoPlaying;
+
+  int? _currentlySpeakingIndex;
+  int? get currentlySpeakingIndex => _currentlySpeakingIndex;
+
+  Future<void> toggleAutoPlay() async {
+    _isAutoPlaying = !_isAutoPlaying;
+    notifyListeners();
+
+    if (_isAutoPlaying) {
+      _startAutoPlay();
+    } else {
+      _currentlySpeakingIndex = null;
+      notifyListeners();
+      await _ttsService.flutterTts.stop();
+    }
+  }
+
+  Future<void> _startAutoPlay() async {
+    if (_viewVocabs == null || _viewVocabs!.isEmpty) {
+      _isAutoPlaying = false;
+      notifyListeners();
+      return;
+    }
+
+    await _ttsService.flutterTts.stop();
+
+    for (int i = 0; i < _viewVocabs!.length; i++) {
+      if (!_isAutoPlaying) break;
+      
+      _currentlySpeakingIndex = i;
+      notifyListeners();
+
+      final vocab = _viewVocabs![i];
+      
+      String textToSpeak = vocab.word;
+      if (_isSpeakExample && vocab.example != null && vocab.example!.isNotEmpty) {
+        textToSpeak = '${vocab.word} : ${vocab.example}';
+      }
+
+      await _ttsService.speak(textToSpeak);
+      
+      if (_isAutoPlaying) {
+        await Future.delayed(const Duration(milliseconds: 1000));
+      }
+    }
+    
+    if (_isAutoPlaying) {
+      _isAutoPlaying = false;
+      _currentlySpeakingIndex = null;
+      notifyListeners();
+    }
+  }
 
   void changeFilterType(FilterType? value) {
     _filterType = value;
@@ -74,13 +138,23 @@ class VocabViewmodel extends ChangeNotifier {
 
       log("Fetching all vocabs in one request...");
       _vocabsBatch = await _services.getAllVocabs();
-
       log("Fetched ${_vocabsBatch.length} lessons");
     } catch (e) {
       log(e.toString());
     } finally {
       _loading = false;
       _isFetching = false;
+      _categoryVocabs = {
+        "i-adjective": [],
+        "na-adjective": [],
+        "noun": [],
+        "verb1": [],
+        "verb2": [],
+        "verb3": [],
+      };
+      for (var batch in _vocabsBatch) {
+        categorize(batch);
+      }
       notifyListeners();
     }
   }
@@ -142,6 +216,26 @@ class VocabViewmodel extends ChangeNotifier {
   void shuffle() {
     log("shuffling");
     _viewVocabs?.shuffle();
+    notifyListeners();
+  }
+
+  void categorize(List<Vocabulary> vocabs) {
+    log('categorizing');
+    for (var e in vocabs) {
+      if (e.type == VocabType.adj1) {
+        _categoryVocabs["i-adjective"]?.add(e);
+      } else if (e.type == VocabType.adj2) {
+        _categoryVocabs["na-adjective"]?.add(e);
+      } else if (e.type == VocabType.noun) {
+        _categoryVocabs["noun"]?.add(e);
+      } else if (e.type == VocabType.verb1) {
+        _categoryVocabs["verb1"]?.add(e);
+      } else if (e.type == VocabType.verb2) {
+        _categoryVocabs["verb2"]?.add(e);
+      } else if (e.type == VocabType.verb3) {
+        _categoryVocabs["verb3"]?.add(e);
+      }
+    }
     notifyListeners();
   }
 }

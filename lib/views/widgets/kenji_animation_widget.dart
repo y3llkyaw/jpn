@@ -4,9 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_kanjivg/flutter_kanjivg.dart';
 
 class KenjiAnimationWidget extends StatefulWidget {
-  const KenjiAnimationWidget({super.key, required this.svg, this.size = 120});
+  const KenjiAnimationWidget({
+    super.key,
+    required this.svg,
+    this.size = 120,
+    this.thickness = 3,
+  });
   final String svg;
   final double size;
+  final double thickness;
   @override
   State<KenjiAnimationWidget> createState() => _KenjiAnimationWidgetState();
 }
@@ -40,7 +46,7 @@ class _KenjiAnimationWidgetState extends State<KenjiAnimationWidget>
       setState(() {
         hasError = false;
         controller =
-            KanjiController(duration: const Duration(seconds: 2), vsync: this)
+            KanjiController(duration: const Duration(seconds: 3), vsync: this)
               ..load(kvg)
               ..forward();
       });
@@ -92,38 +98,33 @@ class _KenjiAnimationWidgetState extends State<KenjiAnimationWidget>
       );
     }
 
-    return Container(
-      width: widget.size,
-      height: widget.size,
-      margin: const EdgeInsets.only(bottom: 16),
-      child: Stack(
-        alignment: Alignment.bottomRight,
-        children: [
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final size = constraints.maxWidth < constraints.maxHeight
-                  ? constraints.maxWidth
-                  : constraints.maxHeight;
-              return KanjiCanvas(
-                controller: controller!,
-                size: size,
-                thickness: 3,
-                color: Theme.of(context).colorScheme.onSurface,
-                hintColor: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withValues(alpha: 0.2),
-              );
-            },
-          ),
-          Positioned(
-            left: 80,
-            child: IconButton(
-              icon: const Icon(Icons.replay_rounded),
-              onPressed: () => replay(),
-              tooltip: 'Replay Animation',
+    return InkWell(
+      onTap: replay,
+      child: Container(
+        width: widget.size,
+        height: widget.size,
+        margin: const EdgeInsets.only(bottom: 16),
+        child: Stack(
+          alignment: Alignment.bottomRight,
+          children: [
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final size = constraints.maxWidth < constraints.maxHeight
+                    ? constraints.maxWidth
+                    : constraints.maxHeight;
+                return KanjiCanvas(
+                  controller: controller!,
+                  size: size,
+                  thickness: widget.thickness,
+                  color: Theme.of(context).colorScheme.onSurface,
+                  hintColor: Theme.of(
+                    context,
+                  ).colorScheme.onSurface.withValues(alpha: 0.2),
+                );
+              },
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -11,6 +11,7 @@ class TtsService {
     await flutterTts.setLanguage("ja-JP");
     await flutterTts.setPitch(1.0);
     await flutterTts.setSpeechRate(0.5);
+    await flutterTts.awaitSpeakCompletion(true);
   }
 
   Future<void> speak(String text) async {

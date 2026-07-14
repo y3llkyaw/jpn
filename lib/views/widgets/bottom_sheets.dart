@@ -73,17 +73,18 @@ class _BottomSheetsState extends State<BottomSheets> {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+
     return Padding(
       padding: EdgeInsets.only(
-        left: 16,
-        right: 16,
+        left: 20,
+        right: 20,
         top: 16,
-        bottom: MediaQuery.of(context).viewInsets.bottom + 16,
+        bottom: MediaQuery.of(context).viewInsets.bottom + 20,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 12,
         children: [
           // Drag handle
           Center(
@@ -91,45 +92,38 @@ class _BottomSheetsState extends State<BottomSheets> {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: Colors.grey[400],
+                color: cs.outlineVariant,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
           ),
+          const SizedBox(height: 16),
           Text(
             'Edit Vocabulary',
-            style: Theme.of(
-              context,
-            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              color: cs.onSurface,
+            ),
           ),
+          const SizedBox(height: 20),
           TextField(
             controller: wordController,
-            decoration: const InputDecoration(
-              labelText: 'Word',
-              border: OutlineInputBorder(),
-            ),
+            decoration: const InputDecoration(labelText: 'Word'),
           ),
+          const SizedBox(height: 12),
           TextField(
             controller: meaningController,
-            decoration: const InputDecoration(
-              labelText: 'Meaning',
-              border: OutlineInputBorder(),
-            ),
+            decoration: const InputDecoration(labelText: 'Meaning'),
           ),
+          const SizedBox(height: 12),
           TextField(
             controller: exampleController,
             maxLines: 2,
-            decoration: const InputDecoration(
-              labelText: 'Example',
-              border: OutlineInputBorder(),
-            ),
+            decoration: const InputDecoration(labelText: 'Example'),
           ),
+          const SizedBox(height: 12),
           DropdownButtonFormField<VocabType>(
             initialValue: _selectedType,
-            decoration: const InputDecoration(
-              labelText: 'Type',
-              border: OutlineInputBorder(),
-            ),
+            decoration: const InputDecoration(labelText: 'Type'),
             items: VocabType.values
                 .map(
                   (e) => DropdownMenuItem(
@@ -142,12 +136,19 @@ class _BottomSheetsState extends State<BottomSheets> {
               if (value != null) setState(() => _selectedType = value);
             },
           ),
+          const SizedBox(height: 24),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Expanded(
                 child: OutlinedButton(
                   onPressed: () => Navigator.of(context).pop(),
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    side: BorderSide(color: cs.outlineVariant, width: 2),
+                  ),
                   child: const Text('Cancel'),
                 ),
               ),
@@ -155,11 +156,20 @@ class _BottomSheetsState extends State<BottomSheets> {
               Expanded(
                 child: FilledButton(
                   onPressed: _isUpdating ? null : _onUpdate,
+                  style: FilledButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
                   child: _isUpdating
-                      ? const SizedBox(
+                      ? SizedBox(
                           width: 18,
                           height: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2),
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: cs.onPrimary,
+                          ),
                         )
                       : const Text('Update'),
                 ),

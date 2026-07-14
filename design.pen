@@ -1,0 +1,1759 @@
+{
+  "version": "2.11",
+  "children": [
+    {
+      "type": "frame",
+      "id": "JTikY",
+      "x": 0,
+      "y": 0,
+      "name": "01 · Home",
+      "width": 390,
+      "height": 844,
+      "fill": "$bg",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "zheAa",
+          "name": "statusBar",
+          "width": "fill_container",
+          "height": 44,
+          "padding": 16,
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "k3sxEb",
+              "fill": "$ink",
+              "content": "9:41",
+              "fontFamily": "$fontSans",
+              "fontSize": 15,
+              "fontWeight": "bold"
+            },
+            {
+              "type": "text",
+              "id": "ljXPD",
+              "fill": "$inkMid",
+              "content": "●●●",
+              "fontFamily": "$fontSans",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "XZYTe",
+          "name": "appBar",
+          "width": "fill_container",
+          "padding": 24,
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "jLYTX",
+              "fill": "$ink",
+              "content": "ねこご",
+              "fontFamily": "$fontJP",
+              "fontSize": 28,
+              "fontWeight": "bold"
+            },
+            {
+              "type": "ellipse",
+              "id": "k6YVL5",
+              "name": "avatarCircle",
+              "fill": "$surface2",
+              "width": 40,
+              "height": 40
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "CxuXW",
+          "name": "greetSection",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 4,
+          "padding": 24,
+          "children": [
+            {
+              "type": "text",
+              "id": "ErRTJ",
+              "fill": "$inkMid",
+              "content": "Good morning 🌅",
+              "fontFamily": "$fontSans",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "a9raY",
+              "fill": "$ink",
+              "content": "Continue studying",
+              "fontFamily": "$fontSans",
+              "fontSize": 26,
+              "fontWeight": "bold"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "OO9Yz",
+          "name": "streakCard",
+          "width": "fill_container",
+          "fill": "$ink",
+          "cornerRadius": 28,
+          "gap": 16,
+          "padding": 20,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "hTMqM",
+              "name": "streakLeft",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "aDw5E",
+                  "fill": "#FFFFFF80",
+                  "content": "Daily Streak",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "kko79",
+                  "fill": "$surface",
+                  "content": "🔥 7 days",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 22,
+                  "fontWeight": "bold"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ZpSCU",
+              "name": "streakRight",
+              "layout": "vertical",
+              "gap": 4,
+              "alignItems": "end",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "kwtXH",
+                  "fill": "#FFFFFF60",
+                  "content": "Today",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "NTFcu",
+                  "fill": "$surface",
+                  "content": "24 / 30",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 18,
+                  "fontWeight": "bold"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "KFNlU",
+          "name": "sectionLbl",
+          "width": "fill_container",
+          "padding": 24,
+          "children": [
+            {
+              "type": "text",
+              "id": "piJac",
+              "fill": "$inkLight",
+              "content": "JLPT Levels",
+              "fontFamily": "$fontSans",
+              "fontSize": 12,
+              "fontWeight": "bold"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "f0hQb6",
+          "name": "levels",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12,
+          "padding": 24,
+          "children": [
+            {
+              "type": "frame",
+              "id": "qFuHS",
+              "name": "n5",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 20,
+              "gap": 16,
+              "padding": 20,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "mm2oU",
+                  "name": "n5badge",
+                  "width": 52,
+                  "height": 52,
+                  "fill": "$accentLight",
+                  "cornerRadius": 14,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "XcW4w",
+                      "fill": "$accent",
+                      "content": "N5",
+                      "fontFamily": "$fontSans",
+                      "fontSize": 16,
+                      "fontWeight": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "v7pPn",
+                  "name": "n5info",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "oOltv",
+                      "fill": "$ink",
+                      "content": "Beginner",
+                      "fontFamily": "$fontSans",
+                      "fontSize": 16,
+                      "fontWeight": "bold"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Ym2Zq",
+                      "fill": "$inkMid",
+                      "content": "103 Kanji  ·  800 Vocab",
+                      "fontFamily": "$fontSans",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "jhaab",
+                  "name": "n5prog",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "alignItems": "end",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "BOpSh",
+                      "fill": "$accent",
+                      "content": "42%",
+                      "fontFamily": "$fontSans",
+                      "fontSize": 14,
+                      "fontWeight": "bold"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "C4eeP",
+              "name": "n4",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 20,
+              "gap": 16,
+              "padding": 20,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "aIUmJ",
+                  "name": "n4badge",
+                  "width": 52,
+                  "height": 52,
+                  "fill": "$accentLight",
+                  "cornerRadius": 14,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "DftuE",
+                      "fill": "$accent",
+                      "content": "N4",
+                      "fontFamily": "$fontSans",
+                      "fontSize": 16,
+                      "fontWeight": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Yf96Q",
+                  "name": "n4info",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Ga03s",
+                      "fill": "$ink",
+                      "content": "Basic",
+                      "fontFamily": "$fontSans",
+                      "fontSize": 16,
+                      "fontWeight": "bold"
+                    },
+                    {
+                      "type": "text",
+                      "id": "tuXMa",
+                      "fill": "$inkMid",
+                      "content": "181 Kanji  ·  1,500 Vocab",
+                      "fontFamily": "$fontSans",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "mW39R",
+                  "fill": "$inkLight",
+                  "content": "5%",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 14,
+                  "fontWeight": "bold"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "W4J3w",
+              "name": "n3",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 20,
+              "gap": 16,
+              "padding": 20,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "l4YL81",
+                  "name": "n3badge",
+                  "width": 52,
+                  "height": 52,
+                  "fill": "$surface2",
+                  "cornerRadius": 14,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "tHwJb",
+                      "fill": "$inkMid",
+                      "content": "N3",
+                      "fontFamily": "$fontSans",
+                      "fontSize": 16,
+                      "fontWeight": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "mcya2",
+                  "name": "n3info",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Nm0fc",
+                      "fill": "$ink",
+                      "content": "Intermediate",
+                      "fontFamily": "$fontSans",
+                      "fontSize": 16,
+                      "fontWeight": "bold"
+                    },
+                    {
+                      "type": "text",
+                      "id": "KVtAC",
+                      "fill": "$inkMid",
+                      "content": "361 Kanji  ·  3,750 Vocab",
+                      "fontFamily": "$fontSans",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "g47IQ",
+                  "fill": "$inkLight",
+                  "content": "—",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "m8uCX",
+      "x": 415,
+      "y": 0,
+      "name": "02 · Kanji Grid",
+      "width": 390,
+      "height": 844,
+      "fill": "$bg",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "McGXf",
+          "name": "ksb",
+          "width": "fill_container",
+          "height": 44,
+          "padding": 16,
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "nraHI",
+              "fill": "$ink",
+              "content": "9:41",
+              "fontFamily": "$fontSans",
+              "fontSize": 15,
+              "fontWeight": "bold"
+            },
+            {
+              "type": "text",
+              "id": "HN1eP",
+              "fill": "$inkMid",
+              "content": "●●●",
+              "fontFamily": "$fontSans",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "i4X7h",
+          "name": "kNav",
+          "width": "fill_container",
+          "gap": 12,
+          "padding": 20,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "XXSqv",
+              "fill": "$ink",
+              "content": "←",
+              "fontFamily": "$fontSans",
+              "fontSize": 22,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "eexGo",
+              "name": "kNavTitle",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 2,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "uglp5",
+                  "fill": "$ink",
+                  "content": "N5 Kanji",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 22,
+                  "fontWeight": "bold"
+                },
+                {
+                  "type": "text",
+                  "id": "aEs8f",
+                  "fill": "$inkMid",
+                  "content": "103 characters",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "k5Nck",
+          "name": "searchBar",
+          "width": "fill_container",
+          "fill": "$surface",
+          "cornerRadius": 16,
+          "gap": 12,
+          "padding": 20,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "OwySd",
+              "fill": "$inkLight",
+              "content": "🔍",
+              "fontFamily": "$fontSans",
+              "fontSize": 16,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "G4xI9",
+              "fill": "$inkLight",
+              "content": "Search kanji…",
+              "fontFamily": "$fontSans",
+              "fontSize": 16,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "t6vzM",
+          "name": "row1",
+          "width": "fill_container",
+          "gap": 12,
+          "padding": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "n1gIqK",
+              "name": "k1",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 20,
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 20,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "W5VBA",
+                  "fill": "$ink",
+                  "content": "一",
+                  "fontFamily": "$fontJP",
+                  "fontSize": 56,
+                  "fontWeight": "bold"
+                },
+                {
+                  "type": "text",
+                  "id": "b1qzaM",
+                  "fill": "$inkMid",
+                  "content": "one",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "cF5hz",
+                  "fill": "$inkLight",
+                  "content": "いち",
+                  "fontFamily": "$fontJP",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "nuoOO",
+              "name": "k2",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 20,
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 20,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "hxkPN",
+                  "fill": "$ink",
+                  "content": "日",
+                  "fontFamily": "$fontJP",
+                  "fontSize": 56,
+                  "fontWeight": "bold"
+                },
+                {
+                  "type": "text",
+                  "id": "RWYHS",
+                  "fill": "$inkMid",
+                  "content": "day / sun",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "Q0Xj1u",
+                  "fill": "$inkLight",
+                  "content": "にち・ひ",
+                  "fontFamily": "$fontJP",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "VcoMc",
+              "name": "k3",
+              "width": "fill_container",
+              "fill": "$accentLight",
+              "cornerRadius": 20,
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 20,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Sm3Um",
+                  "fill": "$ink",
+                  "content": "本",
+                  "fontFamily": "$fontJP",
+                  "fontSize": 56,
+                  "fontWeight": "bold"
+                },
+                {
+                  "type": "text",
+                  "id": "o3qEoF",
+                  "fill": "$inkMid",
+                  "content": "book / root",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "hNnpG",
+                  "fill": "$accent",
+                  "content": "ほん",
+                  "fontFamily": "$fontJP",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "wn8QN",
+          "name": "row2",
+          "width": "fill_container",
+          "gap": 12,
+          "padding": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "k6xkaC",
+              "name": "k4",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 20,
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 20,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "zgj7r",
+                  "fill": "$ink",
+                  "content": "人",
+                  "fontFamily": "$fontJP",
+                  "fontSize": 56,
+                  "fontWeight": "bold"
+                },
+                {
+                  "type": "text",
+                  "id": "AxTMU",
+                  "fill": "$inkMid",
+                  "content": "person",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "F0S9mN",
+                  "fill": "$inkLight",
+                  "content": "じん・ひと",
+                  "fontFamily": "$fontJP",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "I0wyN",
+              "name": "k5",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 20,
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 20,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "mWXpY",
+                  "fill": "$ink",
+                  "content": "山",
+                  "fontFamily": "$fontJP",
+                  "fontSize": 56,
+                  "fontWeight": "bold"
+                },
+                {
+                  "type": "text",
+                  "id": "Wa09Y",
+                  "fill": "$inkMid",
+                  "content": "mountain",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "id73V",
+                  "fill": "$inkLight",
+                  "content": "やま",
+                  "fontFamily": "$fontJP",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ma9Fd",
+              "name": "k6",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 20,
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 20,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "N3rFeJ",
+                  "fill": "$ink",
+                  "content": "川",
+                  "fontFamily": "$fontJP",
+                  "fontSize": 56,
+                  "fontWeight": "bold"
+                },
+                {
+                  "type": "text",
+                  "id": "wrAmI",
+                  "fill": "$inkMid",
+                  "content": "river",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "i8dAot",
+                  "fill": "$inkLight",
+                  "content": "かわ",
+                  "fontFamily": "$fontJP",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "gJqZF",
+      "x": 920,
+      "y": 0,
+      "name": "03 · Flashcard Front",
+      "width": 390,
+      "height": 844,
+      "fill": "$bg",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "s7ypV",
+          "name": "vfsb",
+          "width": "fill_container",
+          "height": 44,
+          "padding": 16,
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "OQp8q",
+              "fill": "$ink",
+              "content": "9:41",
+              "fontFamily": "$fontSans",
+              "fontSize": 15,
+              "fontWeight": "bold"
+            },
+            {
+              "type": "text",
+              "id": "k3Yqfx",
+              "fill": "$inkMid",
+              "content": "●●●",
+              "fontFamily": "$fontSans",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "KUZjx",
+          "name": "vfNav",
+          "width": "fill_container",
+          "padding": 20,
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "P765y",
+              "fill": "$ink",
+              "content": "← N5 Vocab",
+              "fontFamily": "$fontSans",
+              "fontSize": 16,
+              "fontWeight": "bold"
+            },
+            {
+              "type": "text",
+              "id": "slN0K",
+              "fill": "$inkMid",
+              "content": "24 / 800",
+              "fontFamily": "$fontSans",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "eQr6A",
+          "name": "progTrack",
+          "width": "fill_container",
+          "height": 4,
+          "fill": "$surface2",
+          "cornerRadius": 4,
+          "children": [
+            {
+              "type": "frame",
+              "id": "ysHus",
+              "width": 84,
+              "height": 4,
+              "fill": "$accent",
+              "cornerRadius": 4
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "AtDkp",
+          "name": "progFill",
+          "width": 84,
+          "height": 4,
+          "fill": "$accent",
+          "cornerRadius": 4
+        },
+        {
+          "type": "frame",
+          "id": "ofR7R",
+          "name": "mainCardFront",
+          "width": "fill_container",
+          "height": "fill_container",
+          "fill": "$surface",
+          "cornerRadius": 32,
+          "layout": "vertical",
+          "gap": 20,
+          "padding": 40,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "O846x",
+              "fill": "$ink",
+              "content": "食べる",
+              "textAlign": "center",
+              "fontFamily": "$fontJP",
+              "fontSize": 72,
+              "fontWeight": "bold"
+            },
+            {
+              "type": "frame",
+              "id": "pe8Bv",
+              "name": "divider",
+              "width": 48,
+              "height": 2,
+              "fill": "$surface2",
+              "cornerRadius": 2
+            },
+            {
+              "type": "text",
+              "id": "eL7yH",
+              "fill": "$inkLight",
+              "content": "tap to reveal",
+              "textAlign": "center",
+              "fontFamily": "$fontSans",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "O8pl5",
+          "name": "vfBottom",
+          "width": "fill_container",
+          "gap": 12,
+          "padding": 24,
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "XKRsK",
+              "name": "btnPrev",
+              "width": 52,
+              "height": 52,
+              "fill": "$surface",
+              "cornerRadius": 16,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "F79yU",
+                  "fill": "$ink",
+                  "content": "←",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 20,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "bnPbn",
+              "name": "btnReveal",
+              "width": "fill_container",
+              "height": 52,
+              "fill": "$ink",
+              "cornerRadius": 16,
+              "layout": "vertical",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "O38d1W",
+                  "fill": "$surface",
+                  "content": "Show Answer",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 16,
+                  "fontWeight": "bold"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "PTZS9",
+              "name": "btnNext",
+              "width": 52,
+              "height": 52,
+              "fill": "$surface",
+              "cornerRadius": 16,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "H58UV",
+                  "fill": "$ink",
+                  "content": "→",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 20,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "Qdfa0",
+      "x": 1380,
+      "y": 0,
+      "name": "04 · Flashcard Revealed",
+      "width": 390,
+      "height": 844,
+      "fill": "$bg",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "ulUSE",
+          "name": "vbsb",
+          "width": "fill_container",
+          "height": 44,
+          "padding": 16,
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "RqvQe",
+              "fill": "$ink",
+              "content": "9:41",
+              "fontFamily": "$fontSans",
+              "fontSize": 15,
+              "fontWeight": "bold"
+            },
+            {
+              "type": "text",
+              "id": "xmPqp",
+              "fill": "$inkMid",
+              "content": "●●●",
+              "fontFamily": "$fontSans",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "naoay",
+          "name": "vbNav",
+          "width": "fill_container",
+          "padding": 20,
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "eQDM7",
+              "fill": "$ink",
+              "content": "← N5 Vocab",
+              "fontFamily": "$fontSans",
+              "fontSize": 16,
+              "fontWeight": "bold"
+            },
+            {
+              "type": "text",
+              "id": "uLs7P",
+              "fill": "$inkMid",
+              "content": "24 / 800",
+              "fontFamily": "$fontSans",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Ddp3j",
+          "name": "progTrackB",
+          "width": "fill_container",
+          "height": 4,
+          "fill": "$surface2",
+          "cornerRadius": 4,
+          "children": [
+            {
+              "type": "frame",
+              "id": "X5B64l",
+              "width": 84,
+              "height": 4,
+              "fill": "$accent",
+              "cornerRadius": 4
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "CQqy6",
+          "name": "mainCardBack",
+          "width": "fill_container",
+          "height": 650,
+          "fill": "$accentLight",
+          "cornerRadius": 32,
+          "layout": "vertical",
+          "gap": 16,
+          "padding": 40,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "GMWmC",
+              "fill": "$ink",
+              "content": "食べる",
+              "textAlign": "center",
+              "fontFamily": "$fontJP",
+              "fontSize": 72,
+              "fontWeight": "bold"
+            },
+            {
+              "type": "text",
+              "id": "hdpcX",
+              "fill": "$accent",
+              "content": "たべる",
+              "textAlign": "center",
+              "fontFamily": "$fontJP",
+              "fontSize": 22,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "k32WH",
+              "name": "dividerB",
+              "width": 48,
+              "height": 2,
+              "fill": "$accent",
+              "cornerRadius": 2
+            },
+            {
+              "type": "text",
+              "id": "NsOYQ",
+              "fill": "$ink",
+              "content": "to eat",
+              "textAlign": "center",
+              "fontFamily": "$fontSans",
+              "fontSize": 28,
+              "fontWeight": "bold"
+            },
+            {
+              "type": "text",
+              "id": "W5b5hJ",
+              "fill": "$inkMid",
+              "content": "Ichidan verb  ·  N5",
+              "textAlign": "center",
+              "fontFamily": "$fontSans",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "D8C78Q",
+              "name": "exFrame",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 16,
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "a4ChP",
+                  "fill": "$ink",
+                  "content": "私はご飯を食べる。",
+                  "fontFamily": "$fontJP",
+                  "fontSize": 16,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "QTCFj",
+                  "fill": "$inkMid",
+                  "content": "I eat rice.",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "U9NlMd",
+          "name": "ratingRow",
+          "width": "fill_container",
+          "gap": 10,
+          "padding": 24,
+          "children": [
+            {
+              "type": "frame",
+              "id": "GSijK",
+              "name": "btnAgain",
+              "width": "fill_container",
+              "height": 52,
+              "fill": "$surface",
+              "cornerRadius": 14,
+              "layout": "vertical",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "NZ4ks",
+                  "fill": "$inkMid",
+                  "content": "Again",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 14,
+                  "fontWeight": "bold"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "qFkwl",
+              "name": "btnHard",
+              "width": "fill_container",
+              "height": 52,
+              "fill": "$surface",
+              "cornerRadius": 14,
+              "layout": "vertical",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "vMGuS",
+                  "fill": "$amber",
+                  "content": "Hard",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 14,
+                  "fontWeight": "bold"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "OFSWO",
+              "name": "btnGood",
+              "width": "fill_container",
+              "height": 52,
+              "fill": "$surface",
+              "cornerRadius": 14,
+              "layout": "vertical",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "sy5Kx",
+                  "fill": "$green",
+                  "content": "Good",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 14,
+                  "fontWeight": "bold"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "IG5Dt",
+              "name": "btnEasy",
+              "width": "fill_container",
+              "height": 52,
+              "fill": "$green",
+              "cornerRadius": 14,
+              "layout": "vertical",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "huzHy",
+                  "fill": "$surface",
+                  "content": "Easy",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 14,
+                  "fontWeight": "bold"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "oT7rW",
+      "x": 1840,
+      "y": 0,
+      "name": "05 · Kanji Detail",
+      "width": 390,
+      "height": 844,
+      "fill": "$bg",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "a7Cruk",
+          "name": "kdsb",
+          "width": "fill_container",
+          "height": 44,
+          "padding": 16,
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "qkMXP",
+              "fill": "$ink",
+              "content": "9:41",
+              "fontFamily": "$fontSans",
+              "fontSize": 15,
+              "fontWeight": "bold"
+            },
+            {
+              "type": "text",
+              "id": "QOc0A",
+              "fill": "$inkMid",
+              "content": "●●●",
+              "fontFamily": "$fontSans",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "dfZGG",
+          "name": "kdNav",
+          "width": "fill_container",
+          "padding": 20,
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "bg1VB",
+              "fill": "$ink",
+              "content": "← Kanji",
+              "fontFamily": "$fontSans",
+              "fontSize": 16,
+              "fontWeight": "bold"
+            },
+            {
+              "type": "text",
+              "id": "Lf0dx",
+              "fill": "$inkMid",
+              "content": "N5 · #12",
+              "fontFamily": "$fontSans",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "bYF2N",
+          "name": "heroCard",
+          "width": "fill_container",
+          "fill": "$surface",
+          "cornerRadius": 28,
+          "layout": "vertical",
+          "gap": 12,
+          "padding": 32,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "kRNvZ",
+              "fill": "$ink",
+              "content": "本",
+              "textAlign": "center",
+              "fontFamily": "$fontJP",
+              "fontSize": 120,
+              "fontWeight": "bold"
+            },
+            {
+              "type": "text",
+              "id": "WvvHi",
+              "fill": "$inkMid",
+              "content": "book · root · origin",
+              "textAlign": "center",
+              "fontFamily": "$fontSans",
+              "fontSize": 18,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "mb852",
+          "name": "readRow",
+          "width": "fill_container",
+          "gap": 12,
+          "padding": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "RYfxS",
+              "name": "onCard",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 18,
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "JyMwl",
+                  "fill": "$accent",
+                  "content": "ON",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 10,
+                  "fontWeight": "bold"
+                },
+                {
+                  "type": "text",
+                  "id": "xnoHz",
+                  "fill": "$ink",
+                  "content": "ホン",
+                  "fontFamily": "$fontJP",
+                  "fontSize": 20,
+                  "fontWeight": "bold"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "RO9zW",
+              "name": "kunCard",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 18,
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "J7hpMr",
+                  "fill": "$inkMid",
+                  "content": "KUN",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 10,
+                  "fontWeight": "bold"
+                },
+                {
+                  "type": "text",
+                  "id": "UgLiS",
+                  "fill": "$ink",
+                  "content": "もと",
+                  "fontFamily": "$fontJP",
+                  "fontSize": 20,
+                  "fontWeight": "bold"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "GX9Zn",
+              "name": "strokeCard",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 18,
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "sllSl",
+                  "fill": "$inkMid",
+                  "content": "STROKES",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 10,
+                  "fontWeight": "bold"
+                },
+                {
+                  "type": "text",
+                  "id": "e61iBn",
+                  "fill": "$ink",
+                  "content": "5",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 20,
+                  "fontWeight": "bold"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "WDdja",
+          "name": "vocabSection",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12,
+          "padding": 20,
+          "children": [
+            {
+              "type": "text",
+              "id": "xIXAK",
+              "fill": "$inkLight",
+              "content": "VOCABULARY",
+              "fontFamily": "$fontSans",
+              "fontSize": 11,
+              "fontWeight": "bold"
+            },
+            {
+              "type": "frame",
+              "id": "SxJWI",
+              "name": "v1",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 16,
+              "gap": 12,
+              "padding": 16,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "j1SUNg",
+                  "name": "v1Left",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "EitGg",
+                      "fill": "$ink",
+                      "content": "日本",
+                      "fontFamily": "$fontJP",
+                      "fontSize": 20,
+                      "fontWeight": "bold"
+                    },
+                    {
+                      "type": "text",
+                      "id": "J3ESs",
+                      "fill": "$inkMid",
+                      "content": "にほん  ·  Japan",
+                      "fontFamily": "$fontSans",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "wCSs9",
+                  "fill": "$inkLight",
+                  "content": "▶",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Tyxet",
+              "name": "v2",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 16,
+              "gap": 12,
+              "padding": 16,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "AMXSw",
+                  "name": "v2Left",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "nyWdO",
+                      "fill": "$ink",
+                      "content": "本当",
+                      "fontFamily": "$fontJP",
+                      "fontSize": 20,
+                      "fontWeight": "bold"
+                    },
+                    {
+                      "type": "text",
+                      "id": "nNtj0",
+                      "fill": "$inkMid",
+                      "content": "ほんとう  ·  really / truth",
+                      "fontFamily": "$fontSans",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "H7YUc",
+                  "fill": "$inkLight",
+                  "content": "▶",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "gZb5v",
+              "name": "v3",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 16,
+              "gap": 12,
+              "padding": 16,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "P4C7Fw",
+                  "name": "v3Left",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Mxvfq",
+                      "fill": "$ink",
+                      "content": "本棚",
+                      "fontFamily": "$fontJP",
+                      "fontSize": 20,
+                      "fontWeight": "bold"
+                    },
+                    {
+                      "type": "text",
+                      "id": "TWnL8",
+                      "fill": "$inkMid",
+                      "content": "ほんだな  ·  bookshelf",
+                      "fontFamily": "$fontSans",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "qp12I",
+                  "fill": "$inkLight",
+                  "content": "▶",
+                  "fontFamily": "$fontSans",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "accent": {
+      "type": "color",
+      "value": "#4A72B8"
+    },
+    "bg": {
+      "type": "color",
+      "value": "#F7F6F3"
+    },
+    "surface": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "accentLight": {
+      "type": "color",
+      "value": "#EAF0FB"
+    },
+    "amber": {
+      "type": "color",
+      "value": "#C9882A"
+    },
+    "fontJP": {
+      "type": "string",
+      "value": "Noto Serif JP"
+    },
+    "fontSans": {
+      "type": "string",
+      "value": "Inter"
+    },
+    "green": {
+      "type": "color",
+      "value": "#3D9970"
+    },
+    "ink": {
+      "type": "color",
+      "value": "#2D2D2D"
+    },
+    "inkLight": {
+      "type": "color",
+      "value": "#ABABAB"
+    },
+    "inkMid": {
+      "type": "color",
+      "value": "#6B6B6B"
+    },
+    "surface2": {
+      "type": "color",
+      "value": "#F0EEE9"
+    }
+  }
+}

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:nekogo/services/kanjivg_database.dart';
 import 'package:nekogo/theme.dart';
+import 'package:nekogo/view_model/auth_viewmodel.dart';
 import 'package:nekogo/view_model/kanji_viewmodel.dart';
 import 'package:nekogo/view_model/lesson_viewmodel.dart';
+import 'package:nekogo/view_model/srs_viewmodel.dart';
 import 'package:nekogo/views/home_view.dart';
 import 'package:nekogo/view_model/vocab_viewmodel.dart';
 import 'package:provider/provider.dart';
@@ -26,14 +28,18 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => VocabViewmodel()),
         ChangeNotifierProvider(create: (_) => LessonViewmodel()),
         ChangeNotifierProvider(create: (_) => KanjiViewmodel()),
+        ChangeNotifierProvider(create: (_) => AuthViewModel()),
+        ChangeNotifierProvider(create: (_) => SrsViewModel()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'Nekogo',
+        // Apply Inter as the base text theme via Google Fonts.
+        // Noto Serif JP is applied per-widget where Japanese text appears.
         theme: AppTheme.light,
         darkTheme: AppTheme.dark,
         themeMode: ThemeMode.system,
-        home: HomeView(),
+        home: const HomeView(),
       ),
     );
   }

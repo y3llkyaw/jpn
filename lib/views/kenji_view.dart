@@ -26,8 +26,8 @@ class _KenjiViewState extends State<KenjiView> {
         items: [
           BottomNavigationBarItem(icon: Icon(Icons.list), label: "List"),
           BottomNavigationBarItem(
-            icon: Icon(Icons.view_carousel),
-            label: "Vocabs Cards",
+            icon: Icon(Icons.style_rounded),
+            label: "Cards",
           ),
         ],
       ),
@@ -51,96 +51,88 @@ class _KenjiViewState extends State<KenjiView> {
               itemBuilder: (context, index) {
                 final kenji = viewModel.kenjis[index];
                 final svg = viewModel.svgMap[kenji.kanji] ?? '';
-                return Card(
-                  margin: const EdgeInsets.only(bottom: 10),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  color: cs.surfaceContainerHigh,
-                  elevation: 0,
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(20),
-                    onTap: () {
-                      viewModel.setCurrentPageIndex(1);
-                      setState(() {
-                        _currentIndex = index;
-                      });
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.all(14.0),
-                      child: Row(
-                        children: [
-                          // Index badge
-                          Container(
-                            width: 28,
-                            height: 28,
-                            decoration: BoxDecoration(
-                              color: cs.primaryContainer,
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            alignment: Alignment.center,
-                            child: Text(
-                              '${index + 1}',
-                              style: TextStyle(
-                                color: cs.onPrimaryContainer,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 12,
+                return Column(
+                  children: [
+                    InkWell(
+                      onTap: () {
+                        viewModel.setCurrentPageIndex(1);
+                        setState(() {
+                          _currentIndex = index;
+                        });
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.all(14.0),
+                        child: Row(
+                          children: [
+                            // Index
+                            SizedBox(
+                              width: 24,
+                              child: Text(
+                                '${index + 1}',
+                                style: TextStyle(
+                                  color: cs.onSurfaceVariant,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 12,
+                                ),
                               ),
                             ),
-                          ),
-                          const SizedBox(width: 12),
-                          // Kanji animation
-                          KenjiAnimationWidget(svg: svg, size: 72),
-                          const SizedBox(width: 16),
-                          // Info column
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  kenji.meaning,
-                                  style: Theme.of(context).textTheme.titleMedium
-                                      ?.copyWith(
-                                        fontWeight: FontWeight.bold,
-                                        color: cs.onSurface,
-                                      ),
-                                ),
-                                const SizedBox(height: 6),
-                                Row(
-                                  children: [
-                                    if (kenji.kunYomi.isNotEmpty) ...[
-                                      _readingChip(cs, 'Kun', kenji.kunYomi),
-                                      const SizedBox(width: 6),
-                                    ],
-                                    if (kenji.onYomi.isNotEmpty)
-                                      _readingChip(
-                                        cs,
-                                        'On',
-                                        kenji.onYomi.join(', '),
-                                      ),
-                                  ],
-                                ),
-                                if (kenji.vocabulary.isNotEmpty) ...[
-                                  const SizedBox(height: 6),
+                            const SizedBox(width: 12),
+                            // Kanji animation
+                            KenjiAnimationWidget(svg: svg, size: 72),
+                            const SizedBox(width: 16),
+                            // Info column
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
                                   Text(
-                                    '${kenji.vocabulary.length} vocab',
+                                    kenji.meaning,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .labelSmall
-                                        ?.copyWith(color: cs.outline),
+                                        .titleMedium
+                                        ?.copyWith(
+                                          fontWeight: FontWeight.bold,
+                                          color: cs.onSurface,
+                                        ),
                                   ),
+                                  const SizedBox(height: 6),
+                                  Row(
+                                    children: [
+                                      if (kenji.kunYomi.isNotEmpty) ...[
+                                        _readingChip(cs, 'Kun', kenji.kunYomi),
+                                        const SizedBox(width: 6),
+                                      ],
+                                      if (kenji.onYomi.isNotEmpty)
+                                        _readingChip(
+                                          cs,
+                                          'On',
+                                          kenji.onYomi.join(', '),
+                                        ),
+                                    ],
+                                  ),
+                                  if (kenji.vocabulary.isNotEmpty) ...[
+                                    const SizedBox(height: 6),
+                                    Text(
+                                      '${kenji.vocabulary.length} vocab',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelSmall
+                                          ?.copyWith(color: cs.outline),
+                                    ),
+                                  ],
                                 ],
-                              ],
+                              ),
                             ),
-                          ),
-                          Icon(
-                            Icons.chevron_right_rounded,
-                            color: cs.outlineVariant,
-                          ),
-                        ],
+                            Icon(
+                              Icons.chevron_right_rounded,
+                              color: cs.outlineVariant,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
+                    Divider(),
+                  ],
                 );
               },
             )
@@ -180,104 +172,91 @@ class _KenjiViewState extends State<KenjiView> {
                               return Container(
                                 margin: const EdgeInsets.symmetric(vertical: 8),
                                 decoration: BoxDecoration(
-                                  color: cs.surfaceContainerHigh,
-                                  borderRadius: BorderRadius.circular(32),
+                                  color: cs.surface,
+                                  borderRadius: BorderRadius.circular(24),
                                   border: Border.all(
-                                    color: cs.outlineVariant.withValues(
-                                      alpha: 0.3,
-                                    ),
+                                    color: cs.outlineVariant,
                                     width: 1,
                                   ),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: cs.primary.withValues(alpha: 0.12),
-                                      blurRadius: 30,
-                                      offset: const Offset(0, 12),
-                                    ),
-                                    BoxShadow(
-                                      color: cs.shadow.withValues(alpha: 0.25),
-                                      blurRadius: 10,
-                                      offset: const Offset(0, 4),
-                                    ),
-                                  ],
                                 ),
                                 child: Padding(
                                   padding: const EdgeInsets.all(24.0),
                                   child: SingleChildScrollView(
-                                    child: Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        SizedBox(
-                                          height:
-                                              MediaQuery.of(
-                                                context,
-                                              ).size.height *
-                                              0.25,
-                                          child: KenjiAnimationWidget(
-                                            svg:
-                                                viewModel.svgMap[kenji.kanji] ??
-                                                '',
-                                          ),
-                                        ),
-                                        const SizedBox(height: 16),
-                                        Text(
-                                          kenji.meaning.toUpperCase(),
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .headlineSmall
-                                              ?.copyWith(
-                                                fontWeight: FontWeight.w900,
-                                                letterSpacing: 1.2,
-                                                color: cs.primary,
-                                              ),
-                                          textAlign: TextAlign.center,
-                                        ),
-                                        const SizedBox(height: 24),
-                                        _buildInfoRow(
-                                          context,
-                                          cs,
-                                          'Kun',
-                                          kenji.kunYomi,
-                                        ),
-                                        const SizedBox(height: 12),
-                                        _buildInfoRow(
-                                          context,
-                                          cs,
-                                          'On',
-                                          kenji.onYomi.join(', '),
-                                        ),
-                                        if (kenji.vocabulary.isNotEmpty) ...[
-                                          const SizedBox(height: 24),
-                                          Divider(
-                                            color: cs.outlineVariant.withValues(
-                                              alpha: 0.3,
+                                    child: Center(
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          SizedBox(
+                                            height:
+                                                MediaQuery.of(
+                                                  context,
+                                                ).size.height *
+                                                0.25,
+                                            child: KenjiAnimationWidget(
+                                              svg:
+                                                  viewModel.svgMap[kenji
+                                                      .kanji] ??
+                                                  '',
                                             ),
                                           ),
-                                          const SizedBox(height: 12),
+                                          const SizedBox(height: 16),
                                           Text(
-                                            'Examples',
+                                            kenji.meaning,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .titleSmall
+                                                .headlineSmall
                                                 ?.copyWith(
-                                                  fontWeight: FontWeight.bold,
-                                                  color: cs.outline,
+                                                  fontWeight: FontWeight.w700,
+                                                  color: cs.onSurface,
                                                 ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                          const SizedBox(height: 24),
+                                          _buildInfoRow(
+                                            context,
+                                            cs,
+                                            'Kun',
+                                            kenji.kunYomi,
                                           ),
                                           const SizedBox(height: 12),
-                                          ...kenji.vocabulary
-                                              .take(2)
-                                              .map(
-                                                (v) => _buildVocabRow(
-                                                  context,
-                                                  cs,
-                                                  v,
+                                          _buildInfoRow(
+                                            context,
+                                            cs,
+                                            'On',
+                                            kenji.onYomi.join(', '),
+                                          ),
+                                          if (kenji.vocabulary.isNotEmpty) ...[
+                                            const SizedBox(height: 24),
+                                            Divider(
+                                              color: cs.outlineVariant
+                                                  .withValues(alpha: 0.3),
+                                            ),
+                                            const SizedBox(height: 12),
+                                            Text(
+                                              'Examples',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .titleSmall
+                                                  ?.copyWith(
+                                                    fontWeight: FontWeight.bold,
+                                                    color: cs.outline,
+                                                  ),
+                                            ),
+                                            const SizedBox(height: 12),
+                                            ...kenji.vocabulary
+                                                .take(2)
+                                                .map(
+                                                  (v) => _buildVocabRow(
+                                                    context,
+                                                    cs,
+                                                    v,
+                                                  ),
                                                 ),
-                                              ),
+                                          ],
                                         ],
-                                      ],
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -302,24 +281,21 @@ class _KenjiViewState extends State<KenjiView> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: cs.primaryContainer.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: cs.primaryContainer.withValues(alpha: 0.25)),
+        color: cs.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: cs.outlineVariant),
       ),
       child: Row(
         children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            decoration: BoxDecoration(
-              color: cs.primaryContainer,
-              borderRadius: BorderRadius.circular(10),
-            ),
+          SizedBox(
+            width: 36,
             child: Text(
               label,
               style: TextStyle(
-                color: cs.onPrimaryContainer,
-                fontWeight: FontWeight.bold,
-                fontSize: 14,
+                color: cs.onSurfaceVariant,
+                fontWeight: FontWeight.w700,
+                fontSize: 12,
+                letterSpacing: 0.5,
               ),
             ),
           ),
@@ -327,7 +303,7 @@ class _KenjiViewState extends State<KenjiView> {
           Expanded(
             child: Text(
               value,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                 fontWeight: FontWeight.w600,
                 color: cs.onSurface,
               ),
@@ -359,7 +335,7 @@ class _KenjiViewState extends State<KenjiView> {
                 Text(
                   vocab.reading ?? '',
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: cs.tertiary,
+                    color: cs.onSurfaceVariant,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -381,8 +357,9 @@ class _KenjiViewState extends State<KenjiView> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: cs.primaryContainer.withValues(alpha: 0.2),
-        borderRadius: BorderRadius.circular(8),
+        color: cs.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: cs.outlineVariant),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -390,9 +367,10 @@ class _KenjiViewState extends State<KenjiView> {
           Text(
             '$label ',
             style: TextStyle(
-              color: cs.primary,
-              fontWeight: FontWeight.bold,
-              fontSize: 11,
+              color: cs.onSurfaceVariant,
+              fontWeight: FontWeight.w700,
+              fontSize: 10,
+              letterSpacing: 0.3,
             ),
           ),
           Flexible(
